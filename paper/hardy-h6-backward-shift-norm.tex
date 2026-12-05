@@ -70,7 +70,7 @@ Second, we prove that every inner function $I$ on $\D$ and every $c \in \C$ obey
 \[
   \|B(I - c)\|_{H^6(\D)}^6 \;<\; \frac{407}{100}\,\|I - c\|_{H^6(\D)}^6 \qquad (I \not\equiv c),
 \]
-certified by algebraic phase alignment and a global $4$-block facial-reduced degree-$6$ Putinar sum-of-squares certificate ($25$ rational squares).
+certified by algebraic phase alignment and a global degree-$6$ Putinar sum-of-squares decomposition ($25$ rational squares).
 Hence inner-minus-constant functions cannot attain $\|B\|_{H^6(\D)}$, marking a sharp structural transition between $p = 4$ and $p = 6$.
 Finally, we record a two-line single-square harmonic sum-of-squares proof of $\|B\|_{H^4(\D)}^4 = \varphi$ together with its matching attainment witness.
 Every numbered theorem, proposition, and lemma is formally verified end-to-end in Lean~4 directly from standard Mathlib definitions across five independent kernels in three languages.
@@ -120,6 +120,7 @@ with exact rational coefficients
 \begin{equation}\label{eq:f8-coeffs}
   (c_0, \dots, c_8) \;=\; \Bigl(-\tfrac{1621}{5000},\, 1,\, -\tfrac{1003}{10000},\, \tfrac{493}{10000},\, \tfrac{7}{5000},\, \tfrac{41}{10000},\, \tfrac{1}{1000},\, \tfrac{3}{5000},\, \tfrac{3}{10000}\Bigr).
 \end{equation}
+(This rational witness is obtained by numerically maximizing $\|B f\|_{H^6(\D)}/\|f\|_{H^6(\D)}$ in the $a = 9/10$ M\"obius basis and rounding the resulting coefficients to short rationals; once fixed, its exact norm ratio is evaluated algebraically in Section~\ref{sec:mobius}.)
 
 \begin{theorem}[Certified $0.00334\%$ bracket for $\|B\|_{H^6(\D)}$]\label{thm:h6-bracket}
 Let $B$ be the backward shift operator on $H^6(\D)$.
@@ -166,8 +167,8 @@ In particular,
 so no function of the form $I - c$ can attain $\|B\|_{H^6(\D)}$.
 \end{theorem}
 
-The certified ceiling $407/100$ already separates inner-minus-constant functions from $f_8$ by more than $0.0179$ in sixth powers ($> 0.0009$ in operator norm).
-As an independent numerical remark (Section~\ref{sec:numerics}), $60$-digit FLINT/Arb interval branch-and-bound pins the exact inner-minus-constant supremum to $[4.0620742601832,\, 4.0620742601840]$ (attained near $|I(0)| \approx 0.9146567$, $|c| \approx 0.3930992$), revealing a true gap exceeding $0.025839$ below $f_8$.
+Taking sixth roots gives $\|B(I - c)\|_{H^6(\D)} < 1.2635694\,\|I - c\|_{H^6(\D)}$ (since $407/100 < 1.2635694^6$), already separating inner-minus-constant functions from $f_8$ by more than $0.0179$ in sixth powers ($> 0.0009$ in operator norm).
+As an independent numerical remark (Section~\ref{sec:numerics}), $60$-digit FLINT/Arb interval branch-and-bound encloses the exact inner-minus-constant supremum in $[4.0620742601832,\allowbreak\, 4.0620742601840]$ (attained near $|I(0)| \approx 0.9146567$, $|c| \approx 0.3930992$), revealing a true gap exceeding $0.025839$ below $f_8$.
 
 Our third result illustrates the harmonic sum-of-squares method on $H^4(\D)$: whereas~\cite{BampourasLlinares2026} establishes Theorem~1.1 via a subsequential extremal-sequence variational argument and a Riesz-projection Cauchy--Schwarz inequality, the same degree-$p$ harmonic-SOS framework collapses at $p = 4$ to a \emph{single} exact square.
 
@@ -216,11 +217,11 @@ vanishing at $(1, 0)$ such that
 \end{equation}
 Because $w \mapsto (f(w) - 1)^k$ is holomorphic on $\D$ and vanishes at $w = 0$, Cauchy's mean-value theorem gives $\frac{1}{2\pi}\int_0^{2\pi} U_{2m}(f(r e^{i\theta}))\,d\theta = 0$ on every circle $0 \le r < 1$.
 Integrating~\eqref{eq:sos-template} around $|z| = r$ and taking the supremum over $r \in [0, 1)$ yields $\|B f\|_{H^{2m}(\D)}^{2m} = \|f - f(0)\|_{H^{2m}(\D)}^{2m} \le \lambda \|f\|_{H^{2m}(\D)}^{2m}$ without needing Fatou radial boundary limits or plurisubharmonic envelopes.
-Moreover, \eqref{eq:sos-template} is a bivariate polynomial nonnegativity condition in $\R[x, y]$ amenable to exact rational $LDL^\top$ sum-of-squares certification.
+Moreover, \eqref{eq:sos-template} asks that a bivariate real polynomial be globally nonnegative on $\R^2$, which can be certified directly by writing it as a weighted sum of squares of polynomials via a symmetric positive-definite Gram matrix (whose exact rational $LDL^\top$ factorization produces positive rational weights and rational polynomial squares).
 At $m = 2$, the optimal harmonic polynomial yields an exact single-square factorization at $\lambda = \varphi$.
-At $m = 3$, a $10$-square rational $LDL^\top$ certificate gives $\lambda = 4088731/1000000$, within $0.00334\%$ (in operator norm) of the explicit degree-$8$ M\"obius witness $f_8$.
+At $m = 3$, a $10$-square rational sum-of-squares certificate gives $\lambda = 4088731/1000000$, within $0.00334\%$ (in operator norm) of the explicit degree-$8$ M\"obius witness $f_8$.
 
-For Theorem~\ref{thm:inner-refutation}, we compute $\|I - c\|_{H^6(\D)}^6$ and $\|B(I - c)\|_{H^6(\D)}^6$ directly from the radial limit $M_2(I, r)^2 \to 1$ as $r \to 1^-$, reduce the complex parameter $(I(0), c) \in \overline{\D} \times \C$ to $(a, r) = (|I(0)|, |c|) \in [0, 1] \times [0, \infty)$ by a pure algebraic phase-alignment inequality, and certify $407 D(a, r) - 100 N(a) > 0$ globally on $[0, 1] \times [0, \infty)$ by a single $4$-block facial-reduced Putinar sum-of-squares decomposition after shifting to $(u, t) = (1 - a, r - 1)$.
+For Theorem~\ref{thm:inner-refutation}, we compute $\|I - c\|_{H^6(\D)}^6$ and $\|B(I - c)\|_{H^6(\D)}^6$ directly from the radial limit $M_2(I, r)^2 \to 1$ as $r \to 1^-$, reduce the complex parameter $(I(0), c) \in \overline{\D} \times \C$ to $(a, r) = (|I(0)|, |c|) \in [0, 1] \times [0, \infty)$ by a pure algebraic phase-alignment inequality, and certify $407 D(a, r) - 100 N(a) > 0$ globally on $[0, 1] \times [0, \infty)$ via a Putinar-type sum-of-squares decomposition adapted to the boundary zero at $(a, r) = (1, 1)$.
 
 Every theorem, proposition, and lemma in Sections~\ref{sec:core}--\ref{sec:inner} is formalized end-to-end in Lean~4 (\code{leanprover/\allowbreak lean4:v4.36.0}) directly from standard Mathlib definitions (\code{DifferentiableOn}, \code{Real.\allowbreak circleAverage}, \code{sSup}, \code{deriv}), with zero \code{sorry}, strictly standard axioms (\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.sound}), and independent verification across five Lean kernels in three languages (Section~\ref{sec:formal}).
 
@@ -246,18 +247,18 @@ Let $m \ge 1$ be an integer and let $f : \D \to \C$ be holomorphic on $\D$.
 \end{proposition}
 
 \begin{proof}
-For (i), set $h = f^m$, which is holomorphic on $\D$ and continuous on $\overline{B(0, R)}$.
+For~(i), the case $r = R$ is trivial, so assume $0 \le r < R < 1$ and set $h = f^m$, which is holomorphic on $\D$ and continuous on $\overline{B(0, R)}$.
 By the Poisson integral formula on $B(0, R)$, for every $w \in B(0, R)$,
 \[
   h(w) \;=\; \frac{1}{2\pi}\int_0^{2\pi} P_R(w, R e^{i\phi})\, h(R e^{i\phi}) \, d\phi,
 \]
-where the Poisson kernel $P_R(w, R e^{i\phi}) = \RePart\bigl(\frac{R e^{i\phi} + w}{R e^{i\phi} - w}\bigr)$ is nonnegative and has circle average $1$.
+where the Poisson kernel $P_R(w, R e^{i\phi}) = \RePart\bigl(\frac{R e^{i\phi} + w}{R e^{i\phi} - w}\bigr)$ is nonnegative and has $\phi$-average $1$.
 By Cauchy--Schwarz for the probability measure $P_R(w, R e^{i\phi})\,\frac{d\phi}{2\pi}$,
 \[
   |h(w)|^2 \;\le\; \frac{1}{2\pi}\int_0^{2\pi} P_R(w, R e^{i\phi})\, |h(R e^{i\phi})|^2 \, d\phi.
 \]
-Setting $w = r e^{i\theta}$ ($0 \le r < R$), integrating over $\theta \in [0, 2\pi]$, and applying Fubini's theorem together with rotational invariance $\frac{1}{2\pi}\int_0^{2\pi} P_R(r e^{i\theta}, R e^{i\phi})\,d\theta = 1$ gives $M_2(h, r)^2 \le M_2(h, R)^2$, which is $M_{2m}(f, r)^{2m} \le M_{2m}(f, R)^{2m}$.
-Part~(ii) follows by applying the same argument on $\overline{\D}$ ($R = 1$) to get $M_{2m}(f, r)^{2m} \le M_{2m}(f, 1)^{2m}$ for all $r \in [0, 1)$, and letting $r \to 1^-$ using uniform continuity of $|f|^{2m}$ on $\overline{\D}$.
+Setting $w = r e^{i\theta}$, integrating over $\theta \in [0, 2\pi]$, and applying Fubini's theorem together with $\frac{1}{2\pi}\int_0^{2\pi} P_R(r e^{i\theta}, R e^{i\phi})\,d\theta = 1$ (since $P_R(r e^{i\theta}, R e^{i\phi})$ depends only on $\theta - \phi$ and has $\phi$-average $1$) gives $M_2(h, r)^2 \le M_2(h, R)^2$, which is $M_{2m}(f, r)^{2m} \le M_{2m}(f, R)^{2m}$.
+Part~(ii) follows by applying the same argument on $\overline{\D}$ ($R = 1$, since $h = f^m$ is continuous on $\overline{\D}$) to get $M_{2m}(f, r)^{2m} \le M_{2m}(f, 1)^{2m}$ for all $r \in [0, 1)$, and letting $r \to 1^-$ using uniform continuity of $|f|^{2m}$ on $\overline{\D}$.
 
 For~(iii), let $g(z) = f(z) - f(0)$.
 By the elementary bound $|a - b|^{2m} \le 2^{2m}(|a|^{2m} + |b|^{2m})$, $g \in H^{2m}(\D)$.
@@ -270,10 +271,13 @@ To obtain a uniform bound on all $r \in [0, 1)$, fix any $r \in (0, 1)$ and let 
   M_{2m}(B f, r)^{2m} \;\le\; M_{2m}(B f, R)^{2m} \;=\; R^{-2m} M_{2m}(g, R)^{2m} \;\le\; R^{-2m} \|g\|_{H^{2m}(\D)}^{2m}.
 \]
 Letting $R \to 1^-$ gives $M_{2m}(B f, r)^{2m} \le \|g\|_{H^{2m}(\D)}^{2m}$ for all $r \in (0, 1)$ (and hence also at $r = 0$ by monotonicity), proving $B f \in H^{2m}(\D)$ and $\|B f\|_{H^{2m}(\D)}^{2m} \le \|g\|_{H^{2m}(\D)}^{2m}$.
-Conversely, $M_{2m}(g, r)^{2m} = r^{2m} M_{2m}(B f, r)^{2m} \le \|B f\|_{H^{2m}(\D)}^{2m}$ for all $r \in (0, 1)$ (and $M_{2m}(g, 0)^{2m} = 0$), giving the reverse inequality.
+Conversely, $M_{2m}(g, r)^{2m} = r^{2m} M_{2m}(B f, r)^{2m} \le \|B f\|_{H^{2m}(\D)}^{2m}$ for all $r \in (0, 1)$ (and $M_{2m}(g, 0)^{2m} = 0$ since $g(0) = 0$), giving the reverse inequality.
 \end{proof}
 
 \section{Harmonic Sum-of-Squares Upper Bounds on \texorpdfstring{$H^6(\D)$}{H6(D)} and \texorpdfstring{$H^4(\D)$}{H4(D)}}\label{sec:upper}
+
+To construct the auxiliary harmonic polynomial $U_6$ in~\eqref{eq:sos-template}, we solve the small semidefinite program minimizing $\lambda$ over $\alpha_1, \dots, \alpha_6 \in \R$ subject to the existence of a positive-semidefinite Gram matrix for the degree-$6$ polynomial in~\eqref{eq:sos-template}, perturb $\lambda$ slightly upward into the interior of the feasible cone, and round $\alpha_1, \dots, \alpha_6$ and the resulting Gram matrix to exact rationals.
+This numerical search is used only to discover the coefficients below; the proof of Proposition~\ref{prop:h6-sos} is purely algebraic.
 
 Define the degree-$6$ real harmonic polynomial $U_6 : \R^2 \to \R$ by
 \begin{equation}\label{eq:u6-def}
@@ -298,8 +302,9 @@ For all $(x, y) \in \R^2$,
 \end{proposition}
 
 \begin{proof}
-Because the left-hand side $Q(x, y)$ is invariant under $y \mapsto -y$, its Gram matrix decomposes into a $6 \times 6$ $y$-even block on monomials $(1, x, x^2, y^2, x^3, x y^2)$ and a $4 \times 4$ $y$-odd block on monomials $(y, x y, x^2 y, y^3)$.
-Exact rational $LDL^\top$ factorization expresses $Q(x, y)$ identically in $\Q[x, y]$ as a sum of $6 + 4 = 10$ squares with strictly positive rational weights (minimum diagonal weight $\approx 3.283 \times 10^{-7}$).
+Because the left-hand side $Q(x, y)$ is invariant under $y \mapsto -y$, no monomial of even $y$-degree couples with a monomial of odd $y$-degree in a symmetric Gram matrix representation $Q(x, y) = v(x, y)^\top G\, v(x, y)$.
+Thus $G$ decomposes into a $6 \times 6$ $y$-even block on the monomials $(1, x, x^2, y^2, x^3, x y^2)$ and a $4 \times 4$ $y$-odd block on $(y, x y, x^2 y, y^3)$.
+An exact rational $LDL^\top$ factorization of each block expresses $Q(x, y)$ identically in $\Q[x, y]$ as a sum of $6 + 4 = 10$ squares with strictly positive rational weights (minimum diagonal weight $\approx 3.283 \times 10^{-7}$).
 The full explicit rational identity is recorded and machine-checked by polynomial ring normalization in \code{HardyH6Shift/HarmonicSOS.lean} (\code{h6\_harmonic\_sos\_\allowbreak pointwise\_nonneg}) and independently confirmed to zero symbolic residual in \code{scripts/verify\_flint.py}.
 \end{proof}
 
@@ -358,7 +363,7 @@ Let $a \in \Q$ with $|a| < 1$.
     \frac{\|B f\|_{H^6(\D)}^6}{\|f\|_{H^6(\D)}^6} \;=\; \frac{Q_a(g^3)}{Q_a(c^3)} \;\in\; \Q,
   \]
   where $c^3$ and $g^3$ denote the exact polynomial cubes.
-  \item[\textup{(iii)}] At $a = 9/10$, the degree-$3$ witness $c^{(3)} = (-8/25, 1, -1/10, 1/20)$ and the degree-$8$ witness $c^{(8)}$ in~\eqref{eq:f8-coeffs} satisfy
+  \item[\textup{(iii)}] At $a = 9/10$, the degree-$3$ witness $f_3 := P_{9/10, c^{(3)}}$ with $c^{(3)} = (-8/25, 1, -1/10, 1/20)$ and the degree-$8$ witness $f_8 = P_{9/10, c^{(8)}}$ in~\eqref{eq:f8-def}--\eqref{eq:f8-coeffs} satisfy
   \[
     \frac{Q_{9/10}((g^{(3)})^3)}{Q_{9/10}((c^{(3)})^3)} \;>\; 4.08720971,
     \qquad
@@ -368,21 +373,22 @@ Let $a \in \Q$ with $|a| < 1$.
 \end{proposition}
 
 \begin{proof}
-For~(i), we induct on the coefficient list $q$.
-For $q = (q_0, \tilde{q})$, write $P_{a,q}(z) = q_0 + w_a(z) P_{a,\tilde{q}}(z)$.
+For~(i), we induct on the degree $d$ of $q = (q_0, \dots, q_d)$.
+The base case $d = 0$ is immediate since $P_{a,(q_0)} \equiv q_0$ and $Q_a(q_0) = q_0^2$.
+For $d \ge 1$, write $q = (q_0, \tilde{q})$ with $\tilde{q} = (q_1, \dots, q_d)$, so that $P_{a,q}(z) = q_0 + w_a(z) P_{a,\tilde{q}}(z)$.
 Since $|w_a(z)| = 1$ for all $z \in \T$,
 \[
   |P_{a,q}(z)|^2 \;=\; q_0^2 + 2 q_0 \RePart\bigl(w_a(z) P_{a,\tilde{q}}(z)\bigr) + |P_{a,\tilde{q}}(z)|^2 \qquad (z \in \T).
 \]
 Because $z \mapsto w_a(z) P_{a,\tilde{q}}(z)$ is holomorphic on $\D$ and continuous on $\overline{\D}$, Cauchy's mean-value theorem gives
 \[
-  \frac{1}{2\pi}\int_0^{2\pi} \RePart\bigl(w_a(e^{i\theta}) P_{a,\tilde{q}}(e^{i\theta})\bigr)\,d\theta \;=\; \RePart\bigl(w_a(0) P_{a,\tilde{q}}(0)\bigr) \;=\; a \sum_{k \ge 0} \tilde{q}_k a^k.
+  \frac{1}{2\pi}\int_0^{2\pi} \RePart\bigl(w_a(e^{i\theta}) P_{a,\tilde{q}}(e^{i\theta})\bigr)\,d\theta \;=\; \RePart\bigl(w_a(0) P_{a,\tilde{q}}(0)\bigr) \;=\; a \sum_{k=0}^{d-1} q_{k+1} a^k \;=\; \sum_{k=1}^{d} q_k a^k.
 \]
-Comparing with the recursion $Q_a(q_0, \tilde{q}) = q_0^2 + 2 a q_0 \sum_{k \ge 0} \tilde{q}_k a^k + Q_a(\tilde{q})$ completes the induction.
+Comparing with the decomposition $Q_a(q) = q_0^2 + 2 q_0 \sum_{k=1}^{d} q_k a^k + Q_a(\tilde{q})$ (obtained by separating the terms with $j = 0$ or $k = 0$ from those with $j, k \ge 1$) completes the induction.
 
 For~(ii), $f = P_{a,c}$ and $f - f(0) = P_{a,g}$ are continuous on $\overline{\D}$ and holomorphic on $\D$.
 By Proposition~\ref{prop:core}(ii)--(iii) and~(i) applied to $c^3$ and $g^3$ (using $|P|^6 = |P^3|^2$), $\|f\|_{H^6(\D)}^6 = M_6(f, 1)^6 = M_2(f^3, 1)^2 = Q_a(c^3)$ and $\|B f\|_{H^6(\D)}^6 = \|f - f(0)\|_{H^6(\D)}^6 = Q_a(g^3)$.
-Part~(iii) is a direct exact rational computation, verified in Lean's kernel (\code{h6\_poisson\_deg8\_\allowbreak lower\_bound\_and\_bracket}) and cross-checked to $62$ decimal places against $2000$-node circle quadrature in \code{scripts/verify\_flint.py}.
+Part~(iii) is a direct exact rational computation, verified in Lean's kernel (\code{h6\_poisson\_deg8\_\allowbreak lower\_bound\_and\_bracket}; taking sixth roots also gives $\|B f_3\|_{H^6(\D)}/\|f_3\|_{H^6(\D)} > 1.2644582$) and cross-checked to $62$ decimal places against $2000$-node circle quadrature in \code{scripts/verify\_flint.py}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:h6-bracket}(ii)--(iii)]
@@ -393,7 +399,7 @@ Part~(iii) follows from $(1264536656320 - 1264494546052)/1264494546052 < 334/10^
 
 \begin{proof}[Proof of Theorem~\ref{thm:h4-reproof}(ii)]
 Let $\varphi = (1 + \sqrt{5})/2$, $a = \sqrt{\varphi/2} \in (0, 1)$, $c = 1/\sqrt{2\varphi}$, and $f_4(z) = w_a(z) - c$.
-Since $|w_a(z)| = 1$ on $\T$, expanding $|w_a(z) - c|^4 = (1 + c^2 - 2 c \RePart w_a(z))^2$ and applying Cauchy's mean-value theorem to $w_a$ and $w_a^2$ yields
+Since $|w_a(z)| = 1$ on $\T$, expanding $|w_a(z) - c|^4 = (1 + c^2 - 2 c \RePart w_a(z))^2$ (using $2(\RePart w_a)^2 = 1 + \RePart(w_a^2)$ on $\T$) and applying Cauchy's mean-value theorem to $w_a$ and $w_a^2$ yields
 \[
   \|f_4\|_{H^4(\D)}^4 \;=\; M_4(f_4, 1)^4 \;=\; 1 + 4 c^2 + c^4 - 4 a c (1 + c^2) + 2 a^2 c^2.
 \]
@@ -434,11 +440,9 @@ Then $I - c \in H^6(\D)$,
 \begin{proof}
 Since $|I(z)| \le 1$ on $\D$, $I - c$ is bounded by $1 + |c|$ on $\D$, so $I - c \in H^6(\D)$.
 By Proposition~\ref{prop:core}(i) and $\|I\|_{H^2(\D)}^2 = 1$, the nondecreasing function $r \mapsto M_2(I, r)^2$ satisfies $\lim_{r \to 1^-} M_2(I, r)^2 = 1$, and $0 \le 1 - |I(z)|^2 \le 1$ on $\D$.
-Expanding $|w - c|^6 = (|w|^2 + |c|^2 - 2\RePart(\overline{c} w))^3$ in powers of $w$ and $\overline{w}$ and replacing every factor $w \overline{w} = |w|^2$ by $1$ yields the harmonic polynomial $w \mapsto D_{\C}(w, c)$ from~\eqref{eq:inner-den-cplx}:
-\[
-  D_{\C}(w, c) \;=\; 1 + 9|c|^2 + 9|c|^4 + |c|^6 - 6\RePart(\overline{c} w)(1 + 3|c|^2 + |c|^4) + 6\RePart\bigl((\overline{c} w)^2\bigr)(1 + |c|^2) - 2\RePart\bigl((\overline{c} w)^3\bigr).
-\]
-Direct algebraic factorization (verified in \code{HardyH6Shift/Inner.lean}) shows that $|w - c|^6 - D_{\C}(w, c)$ is divisible by $1 - |w|^2$: specifically, for every $w \in \C$ with $|w| \le 1$,
+Expanding $|w - c|^6 = (|w|^2 + |c|^2 - 2\RePart(\overline{c} w))^3$ in powers of $w$ and $\overline{w}$ (using $2\RePart(\overline{c} w) = \overline{c} w + c\overline{w}$) and replacing every product $w \overline{w} = |w|^2$ by $1$ yields the harmonic polynomial $w \mapsto D_{\C}(w, c)$ in~\eqref{eq:inner-den-cplx}.
+Because every replacement substitutes $1$ for $|w|^2$---a change divisible by $1 - |w|^2$---the polynomial $|w - c|^6 - D_{\C}(w, c)$ vanishes identically on $|w| = 1$ and factors as $(1 - |w|^2)\,R(w, \overline{w}, c)$ for a polynomial $R$ of total degree $4$ in $(w, \overline{w})$ (verified explicitly in \code{HardyH6Shift/Inner.lean}).
+Consequently, for every $w \in \C$ with $|w| \le 1$,
 \[
   \bigl|\,|w - c|^6 - D_{\C}(w, c)\,\bigr| \;\le\; C(|c|)\,\bigl(1 - |w|^2\bigr)
 \]
@@ -461,8 +465,7 @@ For all $w_0, c \in \C$ with $|w_0| \le 1$, we have $D(|w_0|, |c|) \le D_{\C}(w_
 \begin{proof}
 Set $a = |w_0| \in [0, 1]$, $r = |c| \ge 0$, and $q = \overline{c} w_0$, so $|q| = a r$.
 If $a r = 0$, then $q = 0$ and $D_{\C}(w_0, c) = D(a, r)$ identically.
-Otherwise $a r > 0$; write $u := \RePart(q)/(a r) \in [-1, 1]$.
-Then $\operatorname{Im}(q)^2 = (a r)^2(1 - u^2)$, $\RePart(q^2) = (a r)^2(2 u^2 - 1)$, and $\RePart(q^3) = (a r)^3(4 u^3 - 3 u)$.
+Otherwise $a r > 0$; writing $q = a r e^{i\psi}$ and $u := \cos\psi = \RePart(q)/(a r) \in [-1, 1]$, the Chebyshev identities give $\RePart(q^2) = (a r)^2(2 u^2 - 1)$ and $\RePart(q^3) = (a r)^3(4 u^3 - 3 u)$.
 Direct polynomial expansion yields the exact identity
 \begin{align*}
   D_{\C}(w_0, c) - D(a, r)
@@ -473,6 +476,7 @@ Since $a \in [0, 1]$, $r \ge 0$, and $u \in [-1, 1]$, we have $1 - u \ge 0$, $1 
 \end{proof}
 
 Finally, we establish the strict global ceiling $N(a)/D(a, r) < 407/100$ via an exact rational Putinar sum-of-squares certificate.
+Because $D(1, 1) = N(1) = 0$, the nonnegative margin $(1 - a) + (r - 1)^6$ on the right-hand side of~\eqref{eq:putinar-ineq} ensures that equality can occur only at the degenerate point $(a, r) = (1, 1)$ while keeping the algebraic certificate strictly inside the positive-definite cone.
 
 \begin{proposition}[Global facial-reduced degree-$6$ Putinar SOS ceiling]\label{prop:putinar-sos}
 For all $a \in [0, 1]$ and all $r \ge 0$,
@@ -482,16 +486,18 @@ For all $a \in [0, 1]$ and all $r \ge 0$,
 \end{proposition}
 
 \begin{proof}
-Change coordinates to $u = 1 - a \in [0, 1]$ and $t = r - 1 \in [-1, \infty)$.
-Notice that at $a = 1$ ($u = 0$), $N(1) = 0$ and $D(1, r) = (r - 1)^6 = t^6$, so the polynomial $P(u, t) := 2(407 D(1 - u, 1 + t) - 100 N(1 - u)) - (u + t^6)$ satisfies $P(0, t) = 813\, t^6$, vanishing to order~$6$ at $(u, t) = (0, 0)$.
-This facial singularity forces any sum-of-squares representation to drop $\{1, t, t^2\}$ from the base monomial basis and retain the $7$-monomial facial-reduced basis $v_0 = (t^3, u, u t, u t^2, u^2, u^2 t, u^3)$, together with the $6$-monomial quadratic basis $v_1 = (1, t, u, t^2, u t, u^2)$ weighted by the three nonnegative semialgebraic multipliers
+Change coordinates to $u = 1 - a \in [0, 1]$ and $t = r - 1 \in [-1, \infty)$, moving the boundary zero $(a, r) = (1, 1)$ to $(u, t) = (0, 0)$, and set $P(u, t) := 2(407 D(1 - u, 1 + t) - 100 N(1 - u)) - (u + t^6)$.
+To certify $P(u, t) \ge 0$ on $[0, 1] \times [-1, \infty)$ via a Putinar-type sum-of-squares decomposition, we weight polynomial squares by the three nonnegative multipliers
 \[
   g_1(u, t) = u \;\ge\; 0, \qquad
   g_2(u, t) = u(1 - u) \;\ge\; 0, \qquad
-  g_3(u, t) = u(1 + t) \;\ge\; 0
+  g_3(u, t) = u(1 + t) \;\ge\; 0,
 \]
-on the domain $(u, t) \in [0, 1] \times [-1, \infty)$.
-Exact rational $LDL^\top$ factorization expresses $P(u, t)$ identically in $\Q[u, t]$ as
+each of which vanishes on the boundary line $u = 0$.
+At $a = 1$ ($u = 0$), we have $N(1) = 0$ and $D(1, r) = (r - 1)^6 = t^6$, so $P(0, t) = 813\, t^6$.
+Because $g_1, g_2, g_3$ all vanish along $u = 0$, any decomposition of the form below restricts on $u = 0$ to $\sum_j d_{0,j} p_{0,j}(0, t)^2 = 813\, t^6$; consequently no polynomial $p_{0,j}(u, t)$ in the base block can contain the monomials $1$, $t$, or $t^2$ (otherwise squaring would leave a nonzero term of degree $< 6$ in $t$).
+Dropping $\{1, t, t^2\}$ from the degree-$\le 3$ monomials leaves the $7$-monomial facial-reduced basis $v_0 = (t^3, u, u t, u t^2, u^2, u^2 t, u^3)$, while each multiplier $g_k$ is paired with the full $6$-monomial quadratic basis $v_1 = (1, t, u, t^2, u t, u^2)$.
+Solving the resulting small semidefinite program and rationalizing its interior $LDL^\top$ factors expresses $P(u, t)$ identically in $\Q[u, t]$ as
 \begin{align*}
   P(u, t) &\;=\; \sum_{j=1}^{7} d_{0,j} p_{0,j}(u, t)^2 + u \sum_{j=1}^{6} d_{1,j} p_{1,j}(u, t)^2 \\
   &\qquad + u(1 - u) \sum_{j=1}^{6} d_{2,j} p_{2,j}(u, t)^2 + u(1 + t) \sum_{j=1}^{6} d_{3,j} p_{3,j}(u, t)^2,
@@ -521,7 +527,7 @@ Comparing $\frac{407}{100} < \frac{4087914116330}{10^{12}}$ with Theorem~\ref{th
 While every theorem in Sections~\ref{sec:intro}--\ref{sec:inner} is proved purely symbolically and verified in Lean~4 without floating-point arithmetic, two independent high-precision FLINT/Arb computations in \code{scripts/\allowbreak verify\_flint.py} illuminate how sharp our certified bounds are:
 \begin{enumerate}
   \item \emph{Exact inner-minus-constant supremum (FLINT-$60$ interval branch-and-bound).}
-  Analytic Bernstein positivity certifies $N(a)/D(a, r) < 4$ for $r \ge 2$, exact factoring of $u = 1 - a$ certifies $N(a)/D(a, r) < 4$ on the corner $[15/16, 1) \times [7/8, 9/8]$, and division-free second-order Taylor branch-and-bound over the remaining compact set ($827$ splits in $60$-digit FLINT/Arb ball arithmetic) rigorously encloses
+  Writing $4 D(a, r) - N(a)$ in homogeneous Bernstein coordinates on $a \in [0, 1]$ and $v = r - 2 \ge 0$ yields nonnegative coefficients (not all zero), certifying $N(a)/D(a, r) < 4$ for all $r \ge 2$; factoring out $u = 1 - a$ similarly certifies $N(a)/D(a, r) < 4$ on the corner $[15/16, 1) \times [7/8, 9/8]$ around $(1, 1)$; and interval branch-and-bound on the polynomial $M D(a, r) - N(a)$ (avoiding division near the $0/0$ singularity at $(1, 1)$, $827$ splits in $60$-digit FLINT/Arb ball arithmetic) rigorously encloses
   \[
     \sup_{\substack{0 \le a < 1,\; r \ge 0}} \frac{N(a)}{D(a, r)} \;\in\; [4.0620742601832,\; 4.0620742601840],
   \]
@@ -529,12 +535,12 @@ While every theorem in Sections~\ref{sec:intro}--\ref{sec:inner} is proved purel
   Thus the true gap between inner-minus-constant functions and the degree-$8$ witness $f_8$ exceeds $0.025839$ in sixth powers.
   \item \emph{Independent circle quadrature and $65$-digit Euler--Lagrange convergence.}
   Evaluating the ratio $\|B f_8\|_{H^6(\D)}^6 / \allowbreak \|f_8\|_{H^6(\D)}^6$ directly on $|z| = 1$ by $2000$-node $65$-digit FLINT/Arb trapezoidal quadrature agrees with the exact rational Poisson ratio $4.0879141163306039\dots$ of Proposition~\ref{prop:mobius-poisson}(iii) to $62$ decimal places (residual $< 1.3 \times 10^{-62}$).
-  Furthermore, $65$-digit FLINT Newton iteration on the $H^6$ Euler--Lagrange equations in the $a = 9/10$ M\"obius basis ($K = 32 \to 44$, gradient $< 10^{-45}$, $|K_{44} - K_{32}| \approx 1.06 \times 10^{-22}$) converges to $\|B\|_{H^6(\D)}^6 \approx 4.08791549994566\dots$ and $\|B\|_{H^6(\D)} \approx 1.26449461738328\dots$, indicating that our explicit degree-$8$ witness $f_8$ already lies within $1.4 \times 10^{-6}$ (sixth power) of the true norm and that almost all of the remaining $0.00334\%$ bracket width sits on the degree-$6$ harmonic-SOS upper-bound side.
+  Furthermore, $65$-digit FLINT Newton iteration on the $H^6$ Euler--Lagrange equations truncated at degrees $K = 32$ and $K = 44$ in the $a = 9/10$ M\"obius basis (gradient $< 10^{-45}$, truncation shift $|R_{44} - R_{32}| \approx 1.06 \times 10^{-22}$) converges to $\|B\|_{H^6(\D)}^6 \approx 4.08791549994566\dots$ and $\|B\|_{H^6(\D)} \approx 1.26449461738328\dots$, indicating that our explicit degree-$8$ witness $f_8$ already lies within $1.4 \times 10^{-6}$ (sixth power) of the true norm and that almost all of the remaining $0.00334\%$ bracket width sits on the degree-$6$ harmonic-SOS upper-bound side.
 \end{enumerate}
 
 \section{Formal Verification Across Five Independent Lean~4 Kernels}\label{sec:formal}
 
-The companion Lean~4 repository at \url{https://github.com/syz51/hardy-h6-backward-shift-norm} formalizes Theorems~\ref{thm:h6-bracket}--\ref{thm:h4-reproof}, Propositions~\ref{prop:core}--\ref{prop:inner-norms} and~\ref{prop:putinar-sos}, and Lemma~\ref{lem:phase-align} end-to-end in Lean~4 (\code{leanprover/\allowbreak lean4:v4.36.0}) directly from standard Mathlib definitions, with zero \code{sorry} and strictly standard axioms (\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.sound}).
+The companion Lean~4 repository (\href{https://github.com/syz51/hardy-h6-backward-shift-norm}{\code{github.com/syz51/hardy-h6-backward-shift-norm}}) formalizes Theorems~\ref{thm:h6-bracket}--\ref{thm:h4-reproof}, Propositions~\ref{prop:core}--\ref{prop:inner-norms} and~\ref{prop:putinar-sos}, and Lemma~\ref{lem:phase-align} end-to-end in Lean~4 (\code{leanprover/\allowbreak lean4:v4.36.0}) directly from standard Mathlib definitions, with zero \code{sorry} and strictly standard axioms (\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.sound}).
 A complete $1$-to-$1$ map from the printed theorem numbers to Lean declaration names is maintained in \code{lean/INDEX.md}, every subtle modeling choice (such as defining \code{IsInnerFunction} via radial $\|I\|_{H^2(\D)}^2 = 1$ rather than Fatou radial limits) is documented in \code{lean/\allowbreak DEPARTURES.md}, and \code{lean/\allowbreak Headline.lean} restates the three main theorems directly in raw Mathlib primitives (\code{DifferentiableOn}, \code{Real.\allowbreak circleAverage}, \code{sSup}, \code{deriv}) for rapid independent auditing.
 
 To eliminate reliance on any single proof-checker implementation, the continuous-integration workflow \code{.github/\allowbreak workflows/\allowbreak verify.yml} verifies all $23$ theorem declarations in \code{lean/\allowbreak Statement.lean} against \code{lean/\allowbreak Solution.lean} using \textbf{five independent Lean~4 kernels across three programming languages}, with zero custom Python or shell scripts in the Trusted Computing Base:
