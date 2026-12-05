@@ -35,6 +35,8 @@ jobs:
       - name: Run official Lean v4.36.0 sandboxed lake comparator (C++ kernel + Rust nanoda_bin)
         run: |
           set -euo pipefail
+          export PATH="$(cd lean && lean --print-prefix)/bin:$PATH"
+          which nanoda_bin
           (cd lean && lake comparator --config comparator.json)
 
       - name: Export NDJSON proof closures & SHA-256 certificate hashes for Kernels 3 & 4
@@ -86,12 +88,14 @@ jobs:
       - name: Kernel 3 — Run leanprover/con-ron (--verified Aeneas-verified Rust checker)
         run: |
           set -euo pipefail
-          (cd lean && lake env con-ron --verified --jobs=2 ../proof-exports/Solution.ndjson)
+          export PATH="$(cd lean && lean --print-prefix)/bin:$PATH"
+          con-ron --verified --jobs=2 proof-exports/Solution.ndjson
 
       - name: Kernel 4 — Run leanprover/con-leche (--verified formally verified Lean checker)
         run: |
           set -euo pipefail
-          (cd lean && lake env con-leche --verified --jobs=2 ../proof-exports/Solution.ndjson)
+          export PATH="$(cd lean && lean --print-prefix)/bin:$PATH"
+          con-leche --verified --jobs=2 proof-exports/Solution.ndjson
 
   verify-wfail-and-lean4lean:
     name: "Kernel 5 & Strict Build — --wfail + leanchecker + Lean lean4lean"
@@ -109,8 +113,15 @@ jobs:
         working-directory: lean
         run: |
           set -euo pipefail
-          lake env leanchecker Solution Headline
-          lake env leanchecker-paranoid Solution Headline
+          ulimit -s unlimited || ulimit -s 65536 || true
+          echo "=== leanchecker Solution ==="
+          lake env leanchecker Solution
+          echo "=== leanchecker Headline ==="
+          lake env leanchecker Headline
+          echo "=== leanchecker-paranoid Solution ==="
+          lake env leanchecker-paranoid Solution
+          echo "=== leanchecker-paranoid Headline ==="
+          lake env leanchecker-paranoid Headline
 
       - name: Kernel 5 — Build & run digama0/lean4lean (single-threaded --fresh full closure replay)
         run: |

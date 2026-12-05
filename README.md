@@ -1,4 +1,4 @@
-# Certified Tight Bounds on the Backward-Shift Operator Norm on $H^6(\mathbb{D})$
+# Certified Tight Bounds on the Backward-Shift Operator Norm on $`H^6(\mathbb{D})`$
 
 [![Verification](https://github.com/syz51/hardy-h6-backward-shift-norm/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/hardy-h6-backward-shift-norm/actions/workflows/verify.yml)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
@@ -9,23 +9,29 @@ This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 form
 
 ## Main Results
 
-Let $(B f)(z) = (f(z) - f(0))/z$ denote the backward shift operator on the Hardy space $H^p(\mathbb{D})$. Building on the recent exact evaluation $\|B\|_{H^4(\mathbb{D})} = \sqrt[4]{\varphi}$ and characterization of $H^4(\mathbb{D})$ extremizers as inner-minus-constant functions $I - 1/\sqrt{2\varphi}$ (with $I(0) = \sqrt{\varphi/2}$) by Bampouras and Llinares (`arXiv:2605.10469v1`), we prove:
+Let $`(B f)(z) = (f(z) - f(0))/z`$ denote the backward shift operator on the Hardy space $`H^p(\mathbb{D})`$. Building on the recent exact evaluation $`\lVert B \rVert_{H^4(\mathbb{D})} = \sqrt[4]{\varphi}`$ and characterization of $`H^4(\mathbb{D})`$ extremizers as inner-minus-constant functions $`I - 1/\sqrt{2\varphi}`$ (with $`I(0) = \sqrt{\varphi/2}`$) by Bampouras and Llinares (`arXiv:2605.10469v1`), we prove:
 
-1. **Certified $0.00334\%$ two-sided bracket on $\|B\|_{H^6(\mathbb{D})}$ (Theorem 1):** Every $f \in H^6(\mathbb{D})$ satisfies
+### 1. Certified 0.00334% two-sided bracket on $`\lVert B \rVert_{H^6(\mathbb{D})}`$ (Theorem 1)
 
-$$\|B f\|_{H^6(\mathbb{D})}^6 \le \frac{4088731}{1000000}\,\|f\|_{H^6(\mathbb{D})}^6, \qquad \|B f\|_{H^6(\mathbb{D})} \le 1.264536656320\,\|f\|_{H^6(\mathbb{D})},$$
+Every $`f \in H^6(\mathbb{D})`$ satisfies
 
-certified by a 10-square exact rational degree-$6$ harmonic sum-of-squares identity integrated over concentric circles via Cauchy's mean-value theorem. Conversely, an explicit degree-$8$ rational polynomial $f_8$ in the disk automorphism $w_{9/10}(z) = (z + 9/10)/(1 + 9z/10)$ satisfies $\|B f_8\|_{H^6(\mathbb{D})}^6 > 4.087914116330\,\|f_8\|_{H^6(\mathbb{D})}^6$, pinning
+$$\lVert B f \rVert_{H^6(\mathbb{D})}^6 \le \frac{4088731}{1000000} \lVert f \rVert_{H^6(\mathbb{D})}^6, \qquad \lVert B f \rVert_{H^6(\mathbb{D})} \le 1.264536656320 \lVert f \rVert_{H^6(\mathbb{D})},$$
 
-$$1.264494546052 < \|B\|_{H^6(\mathbb{D})} \le 1.264536656320.$$
+certified by a 10-square exact rational degree 6 harmonic sum-of-squares identity integrated over concentric circles via Cauchy's mean-value theorem. Conversely, an explicit degree 8 rational polynomial $`f_8`$ in the disk automorphism $`w_{9/10}(z) = (z + 9/10)/(1 + 9z/10)`$ satisfies $`\lVert B f_8 \rVert_{H^6(\mathbb{D})}^6 > 4.087914116330 \lVert f_8 \rVert_{H^6(\mathbb{D})}^6`$, pinning
 
-2. **Refutation of inner-minus-constant extremizers in $H^6(\mathbb{D})$ (Theorem 2):** Every inner function $I$ on $\mathbb{D}$ and every $c \in \mathbb{C}$ obey
+$$1.264494546052 < \lVert B \rVert_{H^6(\mathbb{D})} \le 1.264536656320.$$
 
-$$\|B(I - c)\|_{H^6(\mathbb{D})}^6 \le \frac{407}{100}\,\|I - c\|_{H^6(\mathbb{D})}^6$$
+### 2. Refutation of inner-minus-constant extremizers in $`H^6(\mathbb{D})`$ (Theorem 2)
 
-(with strict inequality whenever $I \not\equiv c$), proved via algebraic phase alignment and a global 4-block facial-reduced degree-$6$ Putinar sum-of-squares certificate (25 strictly positive rational squares). Because $407/100 < 4.087914116330$, no inner-minus-constant function attains $\|B\|_{H^6(\mathbb{D})}$.
+Every inner function $`I`$ on $`\mathbb{D}`$ and every $`c \in \mathbb{C}`$ obey
 
-3. **Two-line harmonic-SOS proof of $\|B\|_{H^4(\mathbb{D})}^4 = \varphi$ (Theorem 3):** At $p = 4$, the same harmonic sum-of-squares framework collapses to a single exact square, proving $\|B f\|_{H^4(\mathbb{D})}^4 \le \varphi\,\|f\|_{H^4(\mathbb{D})}^4$ for all $f \in H^4(\mathbb{D})$ with exact attainment by $f_4(z) = w_{\sqrt{\varphi/2}}(z) - 1/\sqrt{2\varphi}$.
+$$\lVert B(I - c) \rVert_{H^6(\mathbb{D})}^6 \le \frac{407}{100} \lVert I - c \rVert_{H^6(\mathbb{D})}^6$$
+
+(with strict inequality whenever $`I \not\equiv c`$), proved via algebraic phase alignment and a global 4-block facial-reduced degree 6 Putinar sum-of-squares certificate (25 strictly positive rational squares). Because $`407/100 < 4.087914116330`$, no inner-minus-constant function attains $`\lVert B \rVert_{H^6(\mathbb{D})}`$.
+
+### 3. Two-line harmonic-SOS proof of $`\lVert B \rVert_{H^4(\mathbb{D})}^4 = \varphi`$ (Theorem 3)
+
+At $`p = 4`$, the same harmonic sum-of-squares framework collapses to a single exact square, proving $`\lVert B f \rVert_{H^4(\mathbb{D})}^4 \le \varphi \lVert f \rVert_{H^4(\mathbb{D})}^4`$ for all $`f \in H^4(\mathbb{D})`$ with exact attainment by $`f_4(z) = w_{\sqrt{\varphi/2}}(z) - 1/\sqrt{2\varphi}`$.
 
 ## Five-Kernel, Three-Language Verification Architecture
 
