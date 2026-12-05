@@ -1,0 +1,98 @@
+# Certified Tight Bounds on the Backward-Shift Operator Norm on $H^6(\mathbb{D})$
+
+[![Verification](https://github.com/syz51/hardy-h6-backward-shift-norm/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/hardy-h6-backward-shift-norm/actions/workflows/verify.yml)
+[![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
+
+**[Read the Paper (PDF)](paper/hardy-h6-backward-shift-norm.pdf)** · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
+
+This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/Statement.lean`](lean/Statement.lean)), and 60-digit FLINT / SymPy verification suite.
+
+## Main Results
+
+Let $(B f)(z) = (f(z) - f(0))/z$ denote the backward shift operator on the Hardy space $H^p(\mathbb{D})$. Building on the recent exact evaluation $\|B\|_{H^4(\mathbb{D})} = \sqrt[4]{\varphi}$ and characterization of $H^4(\mathbb{D})$ extremizers as inner-minus-constant functions $I - 1/\sqrt{2\varphi}$ (with $I(0) = \sqrt{\varphi/2}$) by Bampouras and Llinares (`arXiv:2605.10469v1`), we prove:
+
+1. **Certified $0.00334\%$ two-sided bracket on $\|B\|_{H^6(\mathbb{D})}$ (Theorem 1):** Every $f \in H^6(\mathbb{D})$ satisfies
+
+$$\|B f\|_{H^6(\mathbb{D})}^6 \le \frac{4088731}{1000000}\,\|f\|_{H^6(\mathbb{D})}^6, \qquad \|B f\|_{H^6(\mathbb{D})} \le 1.264536656320\,\|f\|_{H^6(\mathbb{D})},$$
+
+certified by a 10-square exact rational degree-$6$ harmonic sum-of-squares identity integrated over concentric circles via Cauchy's mean-value theorem. Conversely, an explicit degree-$8$ rational polynomial $f_8$ in the disk automorphism $w_{9/10}(z) = (z + 9/10)/(1 + 9z/10)$ satisfies $\|B f_8\|_{H^6(\mathbb{D})}^6 > 4.087914116330\,\|f_8\|_{H^6(\mathbb{D})}^6$, pinning
+
+$$1.264494546052 < \|B\|_{H^6(\mathbb{D})} \le 1.264536656320.$$
+
+2. **Refutation of inner-minus-constant extremizers in $H^6(\mathbb{D})$ (Theorem 2):** Every inner function $I$ on $\mathbb{D}$ and every $c \in \mathbb{C}$ obey
+
+$$\|B(I - c)\|_{H^6(\mathbb{D})}^6 \le \frac{407}{100}\,\|I - c\|_{H^6(\mathbb{D})}^6$$
+
+(with strict inequality whenever $I \not\equiv c$), proved via algebraic phase alignment and a global 4-block facial-reduced degree-$6$ Putinar sum-of-squares certificate (25 strictly positive rational squares). Because $407/100 < 4.087914116330$, no inner-minus-constant function attains $\|B\|_{H^6(\mathbb{D})}$.
+
+3. **Two-line harmonic-SOS proof of $\|B\|_{H^4(\mathbb{D})}^4 = \varphi$ (Theorem 3):** At $p = 4$, the same harmonic sum-of-squares framework collapses to a single exact square, proving $\|B f\|_{H^4(\mathbb{D})}^4 \le \varphi\,\|f\|_{H^4(\mathbb{D})}^4$ for all $f \in H^4(\mathbb{D})$ with exact attainment by $f_4(z) = w_{\sqrt{\varphi/2}}(z) - 1/\sqrt{2\varphi}$.
+
+## Five-Kernel, Three-Language Verification Architecture
+
+Zero lines of our own Python or shell scripts belong in CI's Trusted Computing Base. [`.github/workflows/verify.yml`](.github/workflows/verify.yml) checks all 19 theorem declarations in [`lean/Statement.lean`](lean/Statement.lean) against [`lean/Solution.lean`](lean/Solution.lean) across **five independent Lean 4 kernels in three programming languages**:
+
+| Kernel | Language | Tool & Verification Mode |
+| :--- | :--- | :--- |
+| **Kernel 1** | C++ | Built-in `bwrap`-sandboxed `lake comparator --config comparator.json` + `lake build --wfail` + `leanchecker` + `leanchecker-paranoid` |
+| **Kernel 2** | Rust | `ammkrn/nanoda_lib` (`nanoda_bin`) inside sandboxed `lake comparator` |
+| **Kernel 3** | Rust | `leanprover/con-ron` (`--verified` Aeneas-verified Rust port of `con-leche`) on SHA-256-checked `Solution.ndjson` |
+| **Kernel 4** | Lean | `leanprover/con-leche` (`--verified` Lean FRO checker with machine-checked consistency proof) on `Solution.ndjson` |
+| **Kernel 5** | Lean | `digama0/lean4lean` (`lean4lean --fresh Solution`, full transitive closure replay) |
+
+## Repository Layout
+
+```text
+hardy-h6-backward-shift-norm/
+├── .github/workflows/verify.yml        # 5-kernel 3-language CI + FLINT/SymPy + Tectonic
+├── .zenodo.json                        # Preprint metadata & creator ORCID
+├── CITATION.cff                        # Citation metadata
+├── LICENSE                             # MIT (code/Lean) / CC BY 4.0 (manuscript)
+├── REFERENCES.md                       # Primary-source verification & prior-art log
+├── paper/
+│   ├── hardy-h6-backward-shift-norm.tex
+│   ├── references.bib
+│   └── hardy-h6-backward-shift-norm.pdf
+├── lean/
+│   ├── lean-toolchain                  # leanprover/lean4:v4.36.0
+│   ├── lakefile.toml                   # autoImplicit = false, pinned Mathlib v4.36.0
+│   ├── lake-manifest.json
+│   ├── comparator.json                 # 19 theorems, standard axioms only, enable_nanoda: true
+│   ├── README.md                       # Audit guide & module summary
+│   ├── INDEX.md                        # 1-to-1 PDF theorem-number to Lean declaration map
+│   ├── DEPARTURES.md                   # Paper-vs-Lean modeling differences
+│   ├── Headline.lean                   # 5-minute raw-Mathlib referee showcase
+│   ├── Statement.lean                  # Proof-free theorem specification (by sorry)
+│   ├── Solution.lean                   # Re-exports all zero-sorry proof modules
+│   └── HardyH6Shift/
+│       ├── Defs.lean
+│       ├── HarmonicSOS.lean
+│       ├── Core.lean
+│       ├── Upper.lean
+│       ├── Mobius.lean
+│       ├── Inner.lean
+│       └── VerifyAxioms.lean
+└── scripts/
+    ├── pyproject.toml
+    ├── uv.lock
+    ├── verify_flint.py                 # 60-digit FLINT/Arb & exact SymPy cross-checks
+    └── check_axioms.py                 # Optional local offline type/axiom audit helper
+```
+
+## Quick Local Reproduction
+
+```bash
+# 1. Lean 4 build, kernel replay, and axiom audit
+cd lean
+lake exe cache get
+lake build --wfail HardyH6Shift Solution Headline
+lake env leanchecker Solution Headline
+lake env lean HardyH6Shift/VerifyAxioms.lean
+
+# 2. 60-digit FLINT/Arb & exact SymPy verification suite
+cd ../scripts
+uv run python verify_flint.py
+```
+
+## Acknowledgments and Transparency Disclosure
+
+The author conceived the overarching research program, designed and engineered the automated research, formal-audit, and multi-kernel verification workflow, chose the research direction and publication scope, directed the AI agents, and takes responsibility for the release and its formal-verification pipeline. Large-language-model agents (Gemini 4 Neon via Antigravity) carried out the mathematical derivations, literature and primary-source checks, Lean 4 formalization, Python/FLINT verification scripts, LaTeX manuscript drafting, and isolated adversarial referee audits. The author did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every numbered result directly from standard Mathlib definitions across the five independent Lean 4 kernels listed above, whose exact theorem statements can be audited directly in the companion Lean 4 specification files ([`lean/HardyH6Shift/Defs.lean`](lean/HardyH6Shift/Defs.lean), [`lean/Statement.lean`](lean/Statement.lean), and [`lean/Headline.lean`](lean/Headline.lean)).

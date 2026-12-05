@@ -1,0 +1,9 @@
+[project]
+name = "hardy-h6-backward-shift-cert"
+version = "1.0.0"
+description = "Independent 60-digit FLINT/Arb and exact SymPy verification suite for Certified Tight Bounds on the Backward-Shift Operator Norm on H^6(D)"
+requires-python = ">=3.11"
+dependencies = [
+    "python-flint>=0.7",
+    "sympy>=1.13",
+]

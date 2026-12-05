@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you cite this paper or its Lean 4 formalization, please cite it using the metadata below."
+type: software
+title: "Certified Tight Bounds on the Backward-Shift Operator Norm on H⁶(𝔻)"
+version: 1.0.0
+date-released: "2026-12-05"
+authors:
+  - family-names: Sun
+    given-names: Yizhe
+    email: syzroy@gmail.com
+    orcid: "https://orcid.org/0009-0005-6505-5461"
+repository-code: "https://github.com/syz51/hardy-h6-backward-shift-norm"
+# Single SPDX string required by Zenodo InvenioRDM; manuscript text under paper/ is CC-BY-4.0 (see LICENSE).
+license: MIT
+keywords:
+  - backward shift operator
+  - Hardy spaces
+  - inner functions
+  - harmonic sum-of-squares
+  - Putinar Positivstellensatz
+  - operator norm
+  - Lean 4
+  - formal verification
+abstract: >-
+  We establish the first tight certified two-sided bounds on the backward-shift operator
+  norm on the classical Hardy space H⁶(𝔻), pinning it inside (1.264494546052, 1.264536656320]
+  (relative width at most 0.00334%) via an exact 10-square rational degree-6 harmonic
+  sum-of-squares upper bound and an explicit degree-8 Möbius-polynomial lower bound
+  evaluated by the Poisson quadratic form. We further prove via algebraic phase alignment
+  and a global 4-block facial-reduced degree-6 Putinar sum-of-squares certificate that
+  every inner-minus-constant function I − c obeys ‖B(I − c)‖₆⁶ ≤ (407/100) ‖I − c‖₆⁶
+  (strictly for non-constant I − c), refuting inner-minus-constant extremality at p = 6
+  in sharp contrast to p = 4, and we record a single-square harmonic-SOS reproof of the
+  exact H⁴(𝔻) golden-ratio norm φ^(1/4) with matching attainment witness. Every numbered
+  result is formally verified end-to-end in Lean 4 directly from standard Mathlib
+  definitions across five independent Lean kernels in three languages, accompanied by
+  a 60-digit FLINT/SymPy verification suite.

@@ -1,0 +1,23 @@
+{
+  "title": "Certified Tight Bounds on the Backward-Shift Operator Norm on H⁶(𝔻)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Sun, Yizhe",
+      "orcid": "0009-0005-6505-5461"
+    }
+  ],
+  "keywords": [
+    "backward shift operator",
+    "Hardy spaces",
+    "inner functions",
+    "harmonic sum-of-squares",
+    "Putinar Positivstellensatz",
+    "operator norm",
+    "Lean 4",
+    "formal verification"
+  ],
+  "description": "Let B f(z) = (f(z) − f(0))/z denote the backward shift operator on the classical Hardy space Hᵖ(𝔻). While the operator norm ‖B‖ on Hᵖ(𝔻) is known exactly for p ∈ {1, 2, 4, ∞} — most recently ‖B‖ = φ^(1/4) on H⁴(𝔻) with φ = (1 + √5)/2 by Bampouras and Llinares (2026), whose extremizers are precisely constant multiples of inner-minus-constant functions I(z) − 1/√(2φ) with I(0) = √(φ/2) — the case p = 6 has remained open. We establish the first tight certified two-sided bounds on the H⁶(𝔻) backward-shift norm, pinning it inside the interval (1.264494546052, 1.264536656320] of relative width at most 0.00334%. The upper bound ‖B f‖₆⁶ ≤ (4088731/1000000) ‖f‖₆⁶ follows by integrating an explicit 10-square rational degree-6 harmonic sum-of-squares identity over concentric circles via Cauchy's mean-value theorem, while the matching lower bound exceeds 4.087914116330 evaluated on an explicit degree-8 rational polynomial in the disk automorphism w(z) = (z + 9/10)/(1 + 9z/10) via the exact Poisson quadratic form. Second, we prove that every inner function I on 𝔻 and every constant c ∈ ℂ satisfy ‖B(I − c)‖₆⁶ ≤ (407/100) ‖I − c‖₆⁶ (strictly whenever I is not identically c), certified by algebraic phase alignment and a global 4-block facial-reduced degree-6 Putinar sum-of-squares certificate of 25 rational squares; hence inner-minus-constant functions cannot attain the backward-shift norm on H⁶(𝔻). Finally, we give a two-line single-square harmonic sum-of-squares proof of the sharp H⁴(𝔻) norm φ^(1/4) with its matching attainment witness. Every numbered result is formally verified end-to-end in Lean 4 directly from standard Mathlib definitions across five independent Lean kernels in three languages, accompanied by a 60-digit FLINT/SymPy verification suite."
+}
