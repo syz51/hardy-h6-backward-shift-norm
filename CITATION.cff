@@ -3,6 +3,7 @@ message: "If you cite this paper or its Lean 4 formalization, please cite it usi
 type: software
 title: "Certified Tight Bounds on the Backward-Shift Operator Norm on H⁶(𝔻)"
 version: 1.0.0
+doi: 10.5281/zenodo.24857837
 date-released: "2026-12-05"
 authors:
   - family-names: Sun

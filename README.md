@@ -1,6 +1,7 @@
 # Certified Tight Bounds on the Backward-Shift Operator Norm on $`H^6(\mathbb{D})`$
 
 [![Verification](https://github.com/syz51/hardy-h6-backward-shift-norm/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/hardy-h6-backward-shift-norm/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24857837.svg)](https://doi.org/10.5281/zenodo.24857837)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
 
 **[Read the Paper (PDF)](paper/hardy-h6-backward-shift-norm.pdf)** · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
