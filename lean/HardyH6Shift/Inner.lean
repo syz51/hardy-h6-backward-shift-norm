@@ -481,6 +481,38 @@ theorem inner_minus_constant_h6_ceiling {I : ℂ → ℂ} (hI : IsInnerFunction 
     have hpow_nn : 0 ≤ (‖c‖ - 1) ^ 6 := by positivity
     linarith
 
+/-- **Certified Operator-Norm Ceiling for Inner-Minus-Constant Functions (Table 1 Row 4):**
+For every inner function `I` on `𝔻` and every constant `c : ℂ` with `0 < ‖I - c‖_{H⁶}⁶`,
+`‖B(I - c)‖_{H⁶} < (12635694 / 10000000) * ‖I - c‖_{H⁶}`. -/
+theorem inner_minus_constant_h6_norm_ceiling {I : ℂ → ℂ} (hI : IsInnerFunction I) (c : ℂ)
+    (hpos : 0 < hardyNormPow 6 (fun z => I z - c)) :
+    hardyNorm 6 (backwardShift (fun z => I z - c)) <
+      ((12635694 : ℝ) / 10000000) * hardyNorm 6 (fun z => I z - c) := by
+  have hpow := (inner_minus_constant_h6_ceiling hI c).2 hpos
+  have h407 : ((407 : ℝ) / 100) < ((12635694 : ℝ) / 10000000) ^ (6 : ℕ) :=
+    table1_operator_norm_root_bounds.2.1
+  have hstep : hardyNormPow 6 (backwardShift (fun z => I z - c)) <
+      ((12635694 : ℝ) / 10000000) ^ (6 : ℕ) * hardyNormPow 6 (fun z => I z - c) :=
+    lt_trans hpow (mul_lt_mul_of_pos_right h407 hpos)
+  have hBnn : 0 ≤ hardyNormPow 6 (backwardShift (fun z => I z - c)) := by
+    have hmem := (inner_hardyNormPow_sub_const_six hI c).1
+    have hBmem := (memHardyP_and_hardyNormPow_backwardShift_eq (m := 3) (by norm_num) hmem).2.1
+    exact hardyNormPow_nonneg hBmem
+  have hroot : (((12635694 : ℝ) / 10000000) ^ (6 : ℕ)) ^ ((6 : ℝ)⁻¹) =
+      (12635694 : ℝ) / 10000000 := by
+    simpa using Real.pow_rpow_inv_natCast (x := (12635694 : ℝ) / 10000000)
+      (n := 6) (by positivity) (by norm_num)
+  unfold hardyNorm
+  calc (hardyNormPow 6 (backwardShift (fun z => I z - c))) ^ ((6 : ℝ)⁻¹)
+      < (((12635694 : ℝ) / 10000000) ^ (6 : ℕ) *
+          hardyNormPow 6 (fun z => I z - c)) ^ ((6 : ℝ)⁻¹) :=
+        Real.rpow_lt_rpow hBnn hstep (by positivity)
+    _ = (((12635694 : ℝ) / 10000000) ^ (6 : ℕ)) ^ ((6 : ℝ)⁻¹) *
+          (hardyNormPow 6 (fun z => I z - c)) ^ ((6 : ℝ)⁻¹) :=
+        Real.mul_rpow (by positivity) hpos.le
+    _ = ((12635694 : ℝ) / 10000000) * (hardyNormPow 6 (fun z => I z - c)) ^ ((6 : ℝ)⁻¹) := by
+        rw [hroot]
+
 /-- **Unified Headline Theorem (Theorems 1 and 2 on Genuine Mathlib $H^6(\mathbb{D})$):**
 Combines the upper bound, explicit degree-8 Möbius lower bound, and inner-minus-constant refutation:
 1. Certified upper bound: `‖B f‖_{H⁶} ≤ (1264536656320 / 1000000000000) * ‖f‖_{H⁶}` for all `f ∈ H⁶(𝔻)`.

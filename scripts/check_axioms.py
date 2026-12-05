@@ -2,11 +2,11 @@
 
 Verifies that:
 1. `lean/comparator.json` restricts `permitted_axioms` strictly to the hardcoded
-   standard Lean 4 axioms `{propext, Classical.choice, Quot.sound}` and lists all 19 theorems.
+   standard Lean 4 axioms `{propext, Classical.choice, Quot.sound}` and lists all 23 theorems.
 2. Every theorem in `lean/comparator.json` has the exact same kernel type and universe
    parameters in `Statement` and `Solution`.
 3. `#print axioms` on `Solution` (`HardyH6Shift/VerifyAxioms.lean`) reports strictly
-   standard axioms for all 19 theorems.
+   standard axioms for all 23 theorems.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 HARDCODED_STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-EXPECTED_THEOREM_COUNT = 19
+EXPECTED_THEOREM_COUNT = 23
 
 
 def check_statement_solution_type_equality(lean_dir: Path, theorems: list[str]) -> int:

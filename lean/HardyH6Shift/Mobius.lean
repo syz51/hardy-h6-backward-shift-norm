@@ -271,6 +271,73 @@ theorem hardyNormPow_mobiusPoly_h6_ratio (a : ℚ) (ha : |(a : ℝ)| < 1) (c0 : 
   push_cast
   rfl
 
+/-- **Certified Degree-3 Lower-Bound Witness on Genuine $H^6(\mathbb{D})$ (Table 1 Row 3):**
+The explicit degree-3 Möbius polynomial `h6Deg3Witness ∈ H^6(𝔻)` at `a = 9/10` has strictly
+positive `H^6` norm and satisfies:
+- `‖B f₃‖_{H^6}^6 > 4.08720971 * ‖f₃‖_{H^6}^6`,
+- `‖B f₃‖_{H^6} > 1.2644582 * ‖f₃‖_{H^6}`. -/
+theorem h6_backwardShift_deg3_lower_bound :
+    MemHardyP 6 h6Deg3Witness ∧
+    0 < hardyNormPow 6 h6Deg3Witness ∧
+    ((408720971 : ℝ) / 100000000) * hardyNormPow 6 h6Deg3Witness <
+      hardyNormPow 6 (backwardShift h6Deg3Witness) ∧
+    ((12644582 : ℝ) / 10000000) * hardyNorm 6 h6Deg3Witness <
+      hardyNorm 6 (backwardShift h6Deg3Witness) := by
+  have ha : |((9 / 10 : ℚ) : ℝ)| < 1 := by norm_num
+  have hrat := hardyNormPow_mobiusPoly_h6_ratio (9 / 10) ha (-8 / 25) [1, -1 / 10, 1 / 20]
+  dsimp only at hrat
+  have hfw_eq : mobiusPoly ((9 / 10 : ℚ) : ℝ) h6Deg3WitnessCoeffs = h6Deg3Witness := by
+    ext z; unfold h6Deg3Witness h6Deg3WitnessCoeffs; norm_num
+  have hmem : MemHardyP 6 h6Deg3Witness := by rw [← hfw_eq]; exact hrat.1
+  have hbr := h6_poisson_deg8_lower_bound_and_bracket
+  dsimp only at hbr
+  have hratio_gt : ((408720971 : ℝ) / 100000000) <
+      (h6PoissonRatioQ (9 / 10) h6Deg3WitnessCoeffs : ℝ) := by
+    have hq : (((408720971 / 100000000 : ℚ) : ℝ)) <
+        (h6PoissonRatioQ (9 / 10) h6Deg3WitnessCoeffs : ℝ) := by
+      unfold h6Deg3WitnessCoeffs
+      exact_mod_cast hbr.1
+    simpa using hq
+  have hden_pos : 0 < hardyNormPow 6 h6Deg3Witness := by
+    have h0 : 0 < circleMeanPow h6Deg3Witness 6 0 := by
+      unfold circleMeanPow h6Deg3Witness h6Deg3WitnessCoeffs mobiusPoly
+      rw [Real.circleAverage_zero, mobiusAtom_zero]
+      have hcast : ((9 / 10 : ℝ) : ℂ) = ((9 / 10 : ℚ) : ℂ) := by norm_num
+      rw [hcast, evalPolyListQ_at_rat]
+      have hval : polyEvalQ (9 / 10) [-8 / 25, 1, -1 / 10, 1 / 20] = 10709 / 20000 := by
+        simp only [polyEvalQ]; norm_num
+      rw [hval]
+      have hne : ((10709 / 20000 : ℚ) : ℂ) ≠ 0 := by norm_num
+      exact pow_pos (norm_pos_iff.mpr hne) 6
+    exact lt_of_lt_of_le h0 (circleMeanPow_le_hardyNormPow hmem le_rfl zero_lt_one)
+  have hratio_eq : hardyNormPow 6 (backwardShift h6Deg3Witness) / hardyNormPow 6 h6Deg3Witness =
+      (h6PoissonRatioQ (9 / 10) h6Deg3WitnessCoeffs : ℝ) := by
+    rw [← hfw_eq]; exact hrat.2.2.2
+  have hpow_lt : ((408720971 : ℝ) / 100000000) * hardyNormPow 6 h6Deg3Witness <
+      hardyNormPow 6 (backwardShift h6Deg3Witness) := by
+    rw [← hratio_eq] at hratio_gt
+    exact (lt_div_iff₀ hden_pos).mp hratio_gt
+  have hlb6 : ((12644582 : ℝ) / 10000000) ^ (6 : ℕ) < ((408720971 : ℝ) / 100000000) :=
+    table1_operator_norm_root_bounds.1
+  have hstep : ((12644582 : ℝ) / 10000000) ^ (6 : ℕ) * hardyNormPow 6 h6Deg3Witness <
+      hardyNormPow 6 (backwardShift h6Deg3Witness) :=
+    lt_trans (mul_lt_mul_of_pos_right hlb6 hden_pos) hpow_lt
+  have hroot : (((12644582 : ℝ) / 10000000) ^ (6 : ℕ)) ^ ((6 : ℝ)⁻¹) =
+      (12644582 : ℝ) / 10000000 := by
+    simpa using Real.pow_rpow_inv_natCast (x := (12644582 : ℝ) / 10000000)
+      (n := 6) (by positivity) (by norm_num)
+  have hnorm_lt : ((12644582 : ℝ) / 10000000) * hardyNorm 6 h6Deg3Witness <
+      hardyNorm 6 (backwardShift h6Deg3Witness) := by
+    unfold hardyNorm
+    calc ((12644582 : ℝ) / 10000000) * (hardyNormPow 6 h6Deg3Witness) ^ ((6 : ℝ)⁻¹)
+        = (((12644582 : ℝ) / 10000000) ^ (6 : ℕ)) ^ ((6 : ℝ)⁻¹) *
+            (hardyNormPow 6 h6Deg3Witness) ^ ((6 : ℝ)⁻¹) := by rw [hroot]
+      _ = (((12644582 : ℝ) / 10000000) ^ (6 : ℕ) * hardyNormPow 6 h6Deg3Witness) ^ ((6 : ℝ)⁻¹) := by
+          rw [← Real.mul_rpow (by positivity) hden_pos.le]
+      _ < (hardyNormPow 6 (backwardShift h6Deg3Witness)) ^ ((6 : ℝ)⁻¹) :=
+          Real.rpow_lt_rpow (by positivity) hstep (by positivity)
+  exact ⟨hmem, hden_pos, hpow_lt, hnorm_lt⟩
+
 /-- **Main Lower-Bound & Bracket Theorem on Genuine $H^6(\mathbb{D})$:**
 The explicit holomorphic function `h6Deg8Witness ∈ H^6(𝔻)` has strictly positive `H^6` norm and satisfies:
 - `‖B f₈‖_{H^6}^6 / ‖f₈‖_{H^6}^6 > 4087914116330 / 1000000000000`,

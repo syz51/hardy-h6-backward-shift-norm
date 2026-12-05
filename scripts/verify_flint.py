@@ -2,15 +2,18 @@
 
 Independently cross-checks every algebraic certificate, exact Möbius–Poisson
 evaluation, 2000-node circle quadrature, Table 1 sixth-/fourth-root display,
-inner-minus-constant Putinar SOS certificate, and FLINT-60 branch-and-bound
-inner-supremum enclosure accompanying:
+inner-minus-constant Putinar SOS certificate, FLINT-60 branch-and-bound
+inner-supremum enclosure, and 65-digit FLINT Newton Euler–Lagrange convergence
+benchmark accompanying:
 
   Yizhe Sun, "Certified Tight Bounds on the Backward-Shift Operator Norm on H^6(D)" (2026).
 
-Note: All numbered theorems in the manuscript are proved end-to-end in Lean 4
+Note: All numbered theorems in the manuscript (including all five certified rows of
+Table 1 in both power and operator-norm columns) are proved end-to-end in Lean 4
 (zero sorry, standard axioms only, verified across 5 independent kernels in
 3 languages). This script provides independent symbolic and 60-digit ball-arithmetic
-cross-checks plus the FLINT-60 inner-supremum enclosure.
+cross-checks plus the two numerical comparison rows of Table 1 (inner supremum and
+Euler–Lagrange estimate).
 """
 
 from __future__ import annotations
@@ -565,6 +568,119 @@ def verify_inner_supremum_flint(r8_a: flint.arb) -> None:
     print(f"         attained near (a*, r*) = (0.91465669..., 0.39309918...), gap below f_8: > {gap_trunc:.6f} ({gap_lb:.9f})")
 
 
+# ---------------------------------------------------------------------------
+# Check 6: Pure-FLINT 65-digit Newton Euler–Lagrange benchmark (K = 24 -> 36)
+# ---------------------------------------------------------------------------
+
+def solve_euler_lagrange_flint(K: int, a_q: Fraction = Fraction(9, 10), dps: int = 65) -> tuple[flint.arb, flint.arb]:
+    """Pure-FLINT Newton solver for the H^6 backward-shift Euler–Lagrange extremal in degree-K Möbius basis."""
+    flint.ctx.dps = dps
+    a = frac_to_arb(a_q)
+    a_pows = [flint.arb(1)]
+    for _ in range(2 * K):
+        a_pows.append(a_pows[-1] * a)
+
+    # Warm start directly from the certified degree-8 witness normalized to f(0) = 1
+    f0_init = sum((frac_to_arb(ck) * a_pows[k] for k, ck in enumerate(H6_DEG8_WITNESS_Q)), flint.arb(0))
+    c_free = [flint.arb(0)] * K
+    for k in range(1, min(len(H6_DEG8_WITNESS_Q), K + 1)):
+        c_free[k - 1] = frac_to_arb(H6_DEG8_WITNESS_Q[k]) / f0_init
+
+    def pqt(q: list[flint.arb]) -> list[flint.arb]:
+        m = len(q)
+        fwd = [flint.arb(0)] * m
+        fwd[0] = q[0]
+        for i in range(1, m):
+            fwd[i] = q[i] + a * fwd[i - 1]
+        bwd = [flint.arb(0)] * m
+        bwd[-1] = q[-1]
+        for i in range(m - 2, -1, -1):
+            bwd[i] = q[i] + a * bwd[i + 1]
+        return [fwd[i] + bwd[i] - q[i] for i in range(m)]
+
+    def pmul(p: list[flint.arb], q: list[flint.arb]) -> list[flint.arb]:
+        r = [flint.arb(0)] * (len(p) + len(q) - 1)
+        for i, pi in enumerate(p):
+            for j, qj in enumerate(q):
+                r[i + j] += pi * qj
+        return r
+
+    def shift_ek(u: list[flint.arb], k: int) -> list[flint.arb]:
+        out = [flint.arb(0)] * (len(u) + K)
+        ak = a_pows[k]
+        for i, ui in enumerate(u):
+            out[i + k] += ui
+            out[i] -= ak * ui
+        return out
+
+    lam = flint.arb(0)
+    gn = flint.arb(1)
+    for _ in range(8):
+        # Use exact midpoints for each Newton iterate (prevents interval wrapping across iterations)
+        c_free = [flint.arb(x.mid()) for x in c_free]
+        c0 = flint.arb(1) - sum((c_free[k] * a_pows[k + 1] for k in range(K)), flint.arb(0))
+        c = [c0] + c_free
+        gp = [c0 - flint.arb(1)] + c_free
+        p2 = pmul(c, c)
+        p3 = pmul(p2, c)
+        g2 = pmul(gp, gp)
+        g3 = pmul(g2, gp)
+        vd = pqt(p3)
+        vn = pqt(g3)
+        D = sum((p3[i] * vd[i] for i in range(len(p3))), flint.arb(0))
+        N = sum((g3[i] * vn[i] for i in range(len(g3))), flint.arb(0))
+        lam = N / D
+
+        p2e = [shift_ek(p2, k) for k in range(1, K + 1)]
+        g2e = [shift_ek(g2, k) for k in range(1, K + 1)]
+        dd = [sum((p2e[k][i] * vd[i] for i in range(len(vd))), flint.arb(0)) for k in range(K)]
+        dn = [sum((g2e[k][i] * vn[i] for i in range(len(vn))), flint.arb(0)) for k in range(K)]
+        grad = [dn[k] - lam * dd[k] for k in range(K)]
+        gn = flint.arb(0)
+        for g_val in grad:
+            gn = gn.max(abs(g_val))
+        if gn < flint.arb("1e-45"):
+            break
+
+        tp2e = [pqt(p2e[k]) for k in range(K)]
+        tg2e = [pqt(g2e[k]) for k in range(K)]
+        sp_v = [sum((c[i] * vd[i + m] for i in range(len(c))), flint.arb(0)) for m in range(2 * K + 1)]
+        sg_v = [sum((gp[i] * vn[i + m] for i in range(len(gp))), flint.arb(0)) for m in range(2 * K + 1)]
+        H = flint.arb_mat(K, K)
+        for r in range(K):
+            kr = r + 1
+            for col in range(r, K):
+                kc = col + 1
+                hn = flint.arb(3) * sum((g2e[r][i] * tg2e[col][i] for i in range(len(vn))), flint.arb(0)) + flint.arb(2) * (
+                    sg_v[kr + kc] - a_pows[kr] * sg_v[kc] - a_pows[kc] * sg_v[kr] + a_pows[kr + kc] * sg_v[0]
+                )
+                hd = flint.arb(3) * sum((p2e[r][i] * tp2e[col][i] for i in range(len(vd))), flint.arb(0)) + flint.arb(2) * (
+                    sp_v[kr + kc] - a_pows[kr] * sp_v[kc] - a_pows[kc] * sp_v[kr] + a_pows[kr + kc] * sp_v[0]
+                )
+                base = hn - lam * hd
+                H[r, col] = base - (flint.arb(6) / D) * dd[r] * grad[col]
+                if r != col:
+                    H[col, r] = base - (flint.arb(6) / D) * dd[col] * grad[r]
+        rhs = flint.arb_mat(K, 1, [-x for x in grad])
+        step = H.solve(rhs)
+        c_free = [c_free[k] + step[k, 0] for k in range(K)]
+    return lam, gn
+
+
+def verify_euler_lagrange_flint() -> None:
+    lam32, gn32 = solve_euler_lagrange_flint(32, Fraction(9, 10), dps=65)
+    lam44, gn44 = solve_euler_lagrange_flint(44, Fraction(9, 10), dps=65)
+    assert gn32 < flint.arb("1e-45") and gn44 < flint.arb("1e-45")
+    diff = abs(lam44 - lam32)
+    assert diff < flint.arb("1e-21"), f"EL K=32->44 diff too large: {diff}"
+    norm44 = lam44 ** (flint.arb(1) / flint.arb(6))
+    assert abs(lam44 - flint.arb("4.087915499945664553425")) < flint.arb("1e-20")
+    assert abs(norm44 - flint.arb("1.264494617383279358369")) < flint.arb("1e-20")
+    print(f"[PASS 6] Pure-FLINT 65-digit Euler–Lagrange convergence (a = 9/10, K = 32 -> 44):")
+    print(f"         K=44 ||B||_6^6 = {lam44.str(26)} (|grad| < 1e-45, |K44-K32| = {diff.str(8)})")
+    print(f"         K=44 ||B||_6   = {norm44.str(26)}")
+
+
 def main() -> int:
     print("=== H^6(D) Backward-Shift Operator Norm: Independent FLINT-65 & SymPy Suite ===")
     ub_norm = verify_h6_harmonic_sos()
@@ -572,7 +688,8 @@ def main() -> int:
     r8_a = verify_mobius_witnesses_and_bracket(ub_norm)
     verify_inner_putinar_sos()
     verify_inner_supremum_flint(r8_a)
-    print("=== ALL 5 CHECKS PASSED ===")
+    verify_euler_lagrange_flint()
+    print("=== ALL 6 CHECKS PASSED ===")
     return 0
 
 

@@ -185,8 +185,8 @@ Let $\varphi = (1 + \sqrt{5})/2$.
 \begin{table}[ht]
 \centering
 \small
-\setlength{\tabcolsep}{5pt}
-\caption{Summary of certified $H^6(\D)$ and $H^4(\D)$ backward-shift quantities. Lean~4 machine-checks the sixth-/fourth-power bounds in the top five rows and the exact rational operator-norm bounds in rows~1--2 (operator-norm entries in rows~3--5 follow by taking $p$-th roots and are cross-checked in \code{scripts/verify\_flint.py}); the final two rows are independent high-precision numerical benchmarks (Section~\ref{sec:numerics}).}\label{tab:summary}
+\setlength{\tabcolsep}{3pt}
+\caption{Summary of certified $H^6(\D)$ and $H^4(\D)$ backward-shift quantities. Every bound in the top five rows (both power and operator-norm columns) is machine-checked end-to-end in Lean~4; the final two rows are independent $60$- to $65$-digit FLINT/Arb numerical benchmarks reproduced by \code{scripts/verify\_flint.py} (Section~\ref{sec:numerics}).}\label{tab:summary}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -196,7 +196,7 @@ $H^6$ certified upper bound (Thm.~\ref{thm:h6-bracket}(i)) & $\le 4088731/10^6$ 
 $H^6$ deg-$8$ M\"obius witness $f_8$ (Thm.~\ref{thm:h6-bracket}(ii)) & $> 4.087914116330$ & $> 1.264494546052$ \\
 $H^6$ deg-$3$ M\"obius witness $f_3$ (Prop.~\ref{prop:mobius-poisson}) & $> 4.08720971$ & $> 1.2644582$ \\
 $H^6$ inner-minus-constant ceiling (Thm.~\ref{thm:inner-refutation}) & $< 407/100 = 4.07$ & $< 1.2635694$ \\
-$H^4$ exact norm (Thm.~\ref{thm:h4-reproof}, cf.~\cite{BampourasLlinares2026}) & $= \varphi = (1+\sqrt{5})/2$ & $= \sqrt[4]{\varphi} \approx 1.1278385$ \\
+$H^4$ exact norm (Thm.~\ref{thm:h4-reproof}, cf.~\cite{BampourasLlinares2026}) & $= \varphi = (1+\sqrt{5})/2$ & $\in (1.1278384, 1.1278385)$ \\
 \midrule
 $H^6$ inner supremum (FLINT-$60$) & $\in [4.0620742601832,\, 4.0620742601840]$ & $\approx 1.26315887$ \\
 $H^6$ Euler--Lagrange estimate (num.) & $\approx 4.08791549994566\dots$ & $\approx 1.264494617383\dots$ \\
@@ -518,7 +518,7 @@ Comparing $\frac{407}{100} < \frac{4087914116330}{10^{12}}$ with Theorem~\ref{th
 
 \section{High-Precision Numerical Benchmarks}\label{sec:numerics}
 
-While every theorem in Sections~\ref{sec:intro}--\ref{sec:inner} is proved purely symbolically and verified in Lean~4 without floating-point arithmetic, two independent high-precision computations in \code{scripts/\allowbreak verify\_flint.py}---together with an auxiliary Euler--Lagrange comparison---illuminate how sharp our certified bounds are:
+While every theorem in Sections~\ref{sec:intro}--\ref{sec:inner} is proved purely symbolically and verified in Lean~4 without floating-point arithmetic, two independent high-precision FLINT/Arb computations in \code{scripts/\allowbreak verify\_flint.py} illuminate how sharp our certified bounds are:
 \begin{enumerate}
   \item \emph{Exact inner-minus-constant supremum (FLINT-$60$ interval branch-and-bound).}
   Analytic Bernstein positivity certifies $N(a)/D(a, r) < 4$ for $r \ge 2$, exact factoring of $u = 1 - a$ certifies $N(a)/D(a, r) < 4$ on the corner $[15/16, 1) \times [7/8, 9/8]$, and division-free second-order Taylor branch-and-bound over the remaining compact set ($827$ splits in $60$-digit FLINT/Arb ball arithmetic) rigorously encloses
@@ -527,9 +527,9 @@ While every theorem in Sections~\ref{sec:intro}--\ref{sec:inner} is proved purel
   \]
   attained near $(a^*, r^*) \approx (0.91465669206,\, 0.39309918379)$.
   Thus the true gap between inner-minus-constant functions and the degree-$8$ witness $f_8$ exceeds $0.025839$ in sixth powers.
-  \item \emph{Independent circle quadrature and auxiliary Euler--Lagrange remark.}
-  Evaluating the ratio $\|B f_8\|_{H^6(\D)}^6 / \allowbreak \|f_8\|_{H^6(\D)}^6$ directly on $|z| = 1$ by $2000$-node $65$-digit FLINT/Arb trapezoidal quadrature (in \code{verify\_flint.py}) agrees with the exact rational Poisson ratio $4.0879141163306039\dots$ of Proposition~\ref{prop:mobius-poisson}(iii) to $62$ decimal places (residual $< 1.3 \times 10^{-62}$).
-  Separately, as an auxiliary numerical benchmark (not part of \code{verify\_flint.py}), high-precision Newton iteration on the $H^6$ Euler--Lagrange equations in a higher-degree M\"obius basis ($a = 0.86$, degrees $72 \to 88$) suggests $\|B\|_{H^6(\D)}^6 \approx 4.08791549994566\dots$ and $\|B\|_{H^6(\D)} \approx 1.26449461738328\dots$, indicating that our explicit degree-$8$ witness $f_8$ already lies within $1.4 \times 10^{-6}$ (sixth power) of the true norm and that almost all of the remaining $0.00334\%$ bracket width sits on the degree-$6$ harmonic-SOS upper-bound side.
+  \item \emph{Independent circle quadrature and $65$-digit Euler--Lagrange convergence.}
+  Evaluating the ratio $\|B f_8\|_{H^6(\D)}^6 / \allowbreak \|f_8\|_{H^6(\D)}^6$ directly on $|z| = 1$ by $2000$-node $65$-digit FLINT/Arb trapezoidal quadrature agrees with the exact rational Poisson ratio $4.0879141163306039\dots$ of Proposition~\ref{prop:mobius-poisson}(iii) to $62$ decimal places (residual $< 1.3 \times 10^{-62}$).
+  Furthermore, $65$-digit FLINT Newton iteration on the $H^6$ Euler--Lagrange equations in the $a = 9/10$ M\"obius basis ($K = 32 \to 44$, gradient $< 10^{-45}$, $|K_{44} - K_{32}| \approx 1.06 \times 10^{-22}$) converges to $\|B\|_{H^6(\D)}^6 \approx 4.08791549994566\dots$ and $\|B\|_{H^6(\D)} \approx 1.26449461738328\dots$, indicating that our explicit degree-$8$ witness $f_8$ already lies within $1.4 \times 10^{-6}$ (sixth power) of the true norm and that almost all of the remaining $0.00334\%$ bracket width sits on the degree-$6$ harmonic-SOS upper-bound side.
 \end{enumerate}
 
 \section{Formal Verification Across Five Independent Lean~4 Kernels}\label{sec:formal}
@@ -537,7 +537,7 @@ While every theorem in Sections~\ref{sec:intro}--\ref{sec:inner} is proved purel
 The companion Lean~4 repository at \url{https://github.com/syz51/hardy-h6-backward-shift-norm} formalizes Theorems~\ref{thm:h6-bracket}--\ref{thm:h4-reproof}, Propositions~\ref{prop:core}--\ref{prop:inner-norms} and~\ref{prop:putinar-sos}, and Lemma~\ref{lem:phase-align} end-to-end in Lean~4 (\code{leanprover/\allowbreak lean4:v4.36.0}) directly from standard Mathlib definitions, with zero \code{sorry} and strictly standard axioms (\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.sound}).
 A complete $1$-to-$1$ map from the printed theorem numbers to Lean declaration names is maintained in \code{lean/INDEX.md}, every subtle modeling choice (such as defining \code{IsInnerFunction} via radial $\|I\|_{H^2(\D)}^2 = 1$ rather than Fatou radial limits) is documented in \code{lean/\allowbreak DEPARTURES.md}, and \code{lean/\allowbreak Headline.lean} restates the three main theorems directly in raw Mathlib primitives (\code{DifferentiableOn}, \code{Real.\allowbreak circleAverage}, \code{sSup}, \code{deriv}) for rapid independent auditing.
 
-To eliminate reliance on any single proof-checker implementation, the continuous-integration workflow \code{.github/\allowbreak workflows/\allowbreak verify.yml} verifies all $19$ theorem declarations in \code{lean/\allowbreak Statement.lean} against \code{lean/\allowbreak Solution.lean} using \textbf{five independent Lean~4 kernels across three programming languages}, with zero custom Python or shell scripts in the Trusted Computing Base:
+To eliminate reliance on any single proof-checker implementation, the continuous-integration workflow \code{.github/\allowbreak workflows/\allowbreak verify.yml} verifies all $23$ theorem declarations in \code{lean/\allowbreak Statement.lean} against \code{lean/\allowbreak Solution.lean} using \textbf{five independent Lean~4 kernels across three programming languages}, with zero custom Python or shell scripts in the Trusted Computing Base:
 \begin{enumerate}
   \item \textbf{Kernel~1 (C++):} Official Lean~4 kernel replay inside \code{bwrap}-sandboxed \code{lake comparator} using \code{comparator.json}, together with \code{lake build --wfail}, \code{leanchecker}, and \code{leanchecker-\allowbreak paranoid}.
   \item \textbf{Kernel~2 (Rust):} \code{nanoda\_bin} (\code{ammkrn/nanoda\_lib}), executed inside the sandboxed \code{lake comparator} job.

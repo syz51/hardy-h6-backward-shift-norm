@@ -19,14 +19,13 @@ This document records every difference in definitions, quantifiers, or scope bet
    - *Manuscript:* Writes $`I \not\equiv c`$ (equivalently $`\lVert I - c \rVert_{H^6(\mathbb{D})} > 0`$).
    - *Lean 4 (`Inner.lean`):* States the non-strict bound `≤ (407/100) * hardyNormPow 6 (fun z => I z - c)` unconditionally for all inner `I` and all `c : ℂ`, and the strict bound `< (407/100) * hardyNormPow 6 (fun z => I z - c)` under the hypothesis `0 < hardyNormPow 6 (fun z => I z - c)`.
 
-5. **Exact rational bounds, `0 / 0 = 0`, and Proposition 6's exported signature.**
-   - *Lean 4:* Every bound is stated and verified over exact rationals (`4088731 / 1000000`, `1264536656320 / 1000000000000`, `4087914116330 / 1000000000000`, `1264494546052 / 1000000000000`, `334 / 10000000`, `407 / 100`), with no floating-point numbers anywhere.
+5. **Exact rational bounds and `0 / 0 = 0` convention.**
+   - *Lean 4:* Every bound in the top five rows of Table 1 (both power and operator-norm columns) is stated and verified over exact rationals (`4088731 / 1000000`, `1264536656320 / 1000000000000`, `4087914116330 / 1000000000000`, `1264494546052 / 1000000000000`, `408720971 / 100000000`, `12644582 / 10000000`, `407 / 100`, `12635694 / 10000000`, `11278384 / 10000000`, `11278385 / 10000000`, `334 / 10000000`), with no floating-point numbers anywhere.
    - *Proposition 7(ii) (`hardyNormPow_mobiusPoly_h6_ratio`):* The manuscript adds the hypothesis $`c \not\equiv 0`$ so the denominator $`Q_a(c^3)`$ is positive; in Lean, division by zero satisfies `0 / 0 = 0`, so the quotient equality holds for all non-empty coefficient lists `c0 :: rest` (including the zero polynomial).
-   - *Proposition 6 (`h4_harmonic_sos_golden_ratio_reproof`):* The exact single-square equality `= (φ - 1) * (x^2 + y^2 + 2 * φ * x - (3 * φ + 1))^2` is proved inside the proof body (`HarmonicSOS.lean`), while the exported theorem signature states the resulting `0 ≤ ...` nonnegativity inequality.
    - *Manuscript:* Displays the same exact rational constants in decimal notation when exact (e.g., `1.264536656320` is literally `1264536656320 / 10^12`).
 
-6. **Background remarks and numerical benchmarks not formalized in Lean 4.**
-   - The following background references and numerical remarks in the manuscript are **not** part of the Lean 4 formalization:
+6. **Background literature remarks and numerical benchmarks not formalized in Lean 4.**
+   - The following unnumbered remarks in the manuscript are **not** part of the Lean 4 formalization:
      - The consequence for the essential norm $`\lVert B \rVert_{e, H^6(\mathbb{D})} = \lVert B \rVert_{H^6(\mathbb{D})}`$ (citing Shargorodsky 2021) and the Riesz-projection upper bound $`\lVert B^n \rVert_{H^6(\mathbb{D})} \le \lVert P_+ \rVert_{L^6(\mathbb{T}) \to H^6(\mathbb{D})} = 2`$ (citing Hollenbeck–Verbitsky 2000).
-     - Section 6's numerical benchmarks: the 60-digit FLINT/Arb branch-and-bound enclosure `[4.0620742601832, 4.0620742601840]` of the exact inner-minus-constant supremum (certified in `scripts/verify_flint.py`, Check 5) and the auxiliary numerical Euler–Lagrange estimate $`\lVert B \rVert_{H^6(\mathbb{D})}^6 \approx 4.08791549994566\dots`$ (quoted purely as context indicating how close `f_8` lies to the true norm).
-   - Every numbered theorem, proposition, and lemma in the paper (Theorems 1–3, Propositions 4–8 and 10, Lemma 9) is 100% formalized and machine-checked in Lean 4.
+     - Section 6's two numerical comparison benchmarks (bottom two rows of Table 1): the 60-digit FLINT/Arb branch-and-bound enclosure `[4.0620742601832, 4.0620742601840]` of the exact inner-minus-constant supremum (`scripts/verify_flint.py`, Check 5) and the 65-digit FLINT Newton Euler–Lagrange convergence benchmark $`\lVert B \rVert_{H^6(\mathbb{D})}^6 \approx 4.08791549994566\dots`$ (`scripts/verify_flint.py`, Check 6).
+   - Every numbered theorem, proposition, and lemma in the paper (Theorems 1–3, Propositions 4–8 and 10, Lemma 9) and every certified entry in the top five rows of Table 1 is 100% formalized and machine-checked in Lean 4.

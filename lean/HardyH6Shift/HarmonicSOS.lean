@@ -67,24 +67,26 @@ theorem h6_harmonic_sos_pointwise_nonneg (x y : ℝ) :
   rw [hid]
   positivity
 
-/-- **Degree-4 Harmonic SOS Reproof of `‖B‖_{H⁴}⁴ ≤ φ = (1 + √5)/2` (Bampouras–Llinares):**
-For `φ > 1` satisfying `φ² = φ + 1`, the single-square degree-4 harmonic SOS identity
+/-- **Exact Single-Square Degree-4 Harmonic SOS Identity (Proposition 6):**
+For any `φ` satisfying `φ² = φ + 1` and all `(x, y) ∈ ℝ²`,
 `φ (x² + y²)² - ((x - 1)² + y²)² - Re((8 φ + 4)(w - 1) - 2(φ + 1)(w - 1)²)
-  = (φ - 1)(x² + y² + 2 φ x - (3 φ + 1))² ≥ 0`
-certifies `‖B‖_{H⁴}⁴ ≤ φ` in 2 lines. -/
+  = (φ - 1)(x² + y² + 2 φ x - (3 φ + 1))²`. -/
+theorem h4_harmonic_sos_golden_ratio_eq (φ x y : ℝ) (hφ_eq : φ ^ 2 = φ + 1) :
+    φ * (x ^ 2 + y ^ 2) ^ 2 - ((x - 1) ^ 2 + y ^ 2) ^ 2
+      - ((8 * φ + 4) * (x - 1) - 2 * (φ + 1) * ((x - 1) ^ 2 - y ^ 2)) =
+    (φ - 1) * (x ^ 2 + y ^ 2 + 2 * φ * x - (3 * φ + 1)) ^ 2 := by
+  linear_combination
+    (φ * (-4 * x ^ 2 + 12 * x - 9) - 4 * x ^ 3 + 6 * x ^ 2 - 4 * x * y ^ 2
+      + 4 * x + 6 * y ^ 2 - 6) * hφ_eq
+
+/-- **Degree-4 Harmonic SOS Reproof of `‖B‖_{H⁴}⁴ ≤ φ = (1 + √5)/2` (Bampouras–Llinares):**
+Immediate nonnegativity corollary of `h4_harmonic_sos_golden_ratio_eq` for `φ > 1`. -/
 theorem h4_harmonic_sos_golden_ratio_reproof (φ x y : ℝ)
     (hφ_eq : φ ^ 2 = φ + 1) (hφ_gt : 1 < φ) :
     0 ≤ φ * (x ^ 2 + y ^ 2) ^ 2 - ((x - 1) ^ 2 + y ^ 2) ^ 2
         - ((8 * φ + 4) * (x - 1) - 2 * (φ + 1) * ((x - 1) ^ 2 - y ^ 2)) := by
   have h1 : 0 < φ - 1 := by linarith
-  have hexact :
-      φ * (x ^ 2 + y ^ 2) ^ 2 - ((x - 1) ^ 2 + y ^ 2) ^ 2
-        - ((8 * φ + 4) * (x - 1) - 2 * (φ + 1) * ((x - 1) ^ 2 - y ^ 2)) =
-      (φ - 1) * (x ^ 2 + y ^ 2 + 2 * φ * x - (3 * φ + 1)) ^ 2 := by
-    linear_combination
-      (φ * (-4 * x ^ 2 + 12 * x - 9) - 4 * x ^ 3 + 6 * x ^ 2 - 4 * x * y ^ 2
-        + 4 * x + 6 * y ^ 2 - 6) * hφ_eq
-  rw [hexact]
+  rw [h4_harmonic_sos_golden_ratio_eq φ x y hφ_eq]
   positivity
 
 /-- **Certified `H⁶` Lower Bounds (Deg-3 & Deg-8 Exact Poisson at `a = 9/10`) & `≤ 0.00334%` Bracket:**
@@ -194,6 +196,30 @@ theorem h6_poisson_deg8_lower_bound_and_bracket :
     simp only [poissonQuadFormQ, poissonQuadFormQ.go]
     norm_num
   refine ⟨hc3, hc8, by norm_num, by norm_num, by norm_num⟩
+
+/-- **Certified Operator-Norm Root Bounds (Table 1 Rows 3–5):**
+Certifies the rational sixth-root and fourth-root bounds displayed in Table 1:
+- `1.2644582^6 < 4.08720971` (degree-3 Möbius witness),
+- `407 / 100 < 1.2635694^6` (inner-minus-constant ceiling),
+- `1.1278384 < φ^(1/4) < 1.1278385` (`φ = (1 + √5)/2`). -/
+theorem table1_operator_norm_root_bounds :
+    ((12644582 : ℝ) / 10000000) ^ 6 < (408720971 : ℝ) / 100000000 ∧
+    ((407 : ℝ) / 100) < ((12635694 : ℝ) / 10000000) ^ 6 ∧
+    ((11278384 : ℝ) / 10000000) ^ 4 < (1 + Real.sqrt 5) / 2 ∧
+    (1 + Real.sqrt 5) / 2 < ((11278385 : ℝ) / 10000000) ^ 4 := by
+  have h5_lo : (2236067977 : ℝ) / 1000000000 < Real.sqrt 5 := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num
+  have h5_hi : Real.sqrt 5 < (2236067978 : ℝ) / 1000000000 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  refine ⟨by norm_num, by norm_num, ?_, ?_⟩
+  · have h1 : ((11278384 : ℝ) / 10000000) ^ 4 < (1 + (2236067977 : ℝ) / 1000000000) / 2 := by
+      norm_num
+    linarith
+  · have h2 : (1 + (2236067978 : ℝ) / 1000000000) / 2 < ((11278385 : ℝ) / 10000000) ^ 4 := by
+      norm_num
+    linarith
 
 /-- Concrete pointwise witness for `h6_harmonic_sos_pointwise_nonneg` at `(x, y) = (0, 0)`. -/
 example : 0 ≤ ((4088731 : ℝ) / 1000000) * (0 ^ 2 + 0 ^ 2) ^ 3

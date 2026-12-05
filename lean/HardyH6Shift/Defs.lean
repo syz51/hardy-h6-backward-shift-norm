@@ -64,6 +64,14 @@ noncomputable def evalPolyListQ : List ℚ → ℂ → ℂ
 noncomputable def mobiusPoly (a : ℝ) (c : List ℚ) (z : ℂ) : ℂ :=
   evalPolyListQ c (mobiusAtom a z)
 
+/-- Concrete degree-3 rational Möbius witness coefficients at `a = 9/10`. -/
+def h6Deg3WitnessCoeffs : List ℚ :=
+  [-8 / 25, 1, -1 / 10, 1 / 20]
+
+/-- Explicit holomorphic degree-3 Möbius witness `f₃(z) = ∑_{k=0}^3 c_k ((z + 9/10)/(1 + 9z/10))^k`. -/
+noncomputable def h6Deg3Witness (z : ℂ) : ℂ :=
+  mobiusPoly (9 / 10 : ℝ) h6Deg3WitnessCoeffs z
+
 /-- Concrete degree-8 rational Möbius witness coefficients at `a = 9/10`. -/
 def h6Deg8WitnessCoeffs : List ℚ :=
   [-1621 / 5000, 1, -1003 / 10000, 493 / 10000, 7 / 5000, 41 / 10000,

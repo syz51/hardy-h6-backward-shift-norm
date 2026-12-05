@@ -35,7 +35,7 @@ At $`p = 4`$, the same harmonic sum-of-squares framework collapses to a single e
 
 ## Five-Kernel, Three-Language Verification Architecture
 
-Zero lines of our own Python or shell scripts belong in CI's Trusted Computing Base. [`.github/workflows/verify.yml`](.github/workflows/verify.yml) checks all 19 theorem declarations in [`lean/Statement.lean`](lean/Statement.lean) against [`lean/Solution.lean`](lean/Solution.lean) across **five independent Lean 4 kernels in three programming languages**:
+Zero lines of our own Python or shell scripts belong in CI's Trusted Computing Base. [`.github/workflows/verify.yml`](.github/workflows/verify.yml) checks all 23 theorem declarations in [`lean/Statement.lean`](lean/Statement.lean) against [`lean/Solution.lean`](lean/Solution.lean) across **five independent Lean 4 kernels in three programming languages**:
 
 | Kernel | Language | Tool & Verification Mode |
 | :--- | :--- | :--- |
@@ -62,7 +62,7 @@ hardy-h6-backward-shift-norm/
 │   ├── lean-toolchain                  # leanprover/lean4:v4.36.0
 │   ├── lakefile.toml                   # autoImplicit = false, pinned Mathlib v4.36.0
 │   ├── lake-manifest.json
-│   ├── comparator.json                 # 19 theorems, standard axioms only, enable_nanoda: true
+│   ├── comparator.json                 # 23 theorems, standard axioms only, enable_nanoda: true
 │   ├── README.md                       # Audit guide & module summary
 │   ├── INDEX.md                        # 1-to-1 PDF theorem-number to Lean declaration map
 │   ├── DEPARTURES.md                   # Paper-vs-Lean modeling differences

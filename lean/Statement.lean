@@ -24,6 +24,12 @@ theorem h6_harmonic_sos_pointwise_nonneg (x y : ℝ) :
         - h6HarmonicPoly x y := by
   sorry
 
+theorem h4_harmonic_sos_golden_ratio_eq (φ x y : ℝ) (hφ_eq : φ ^ 2 = φ + 1) :
+    φ * (x ^ 2 + y ^ 2) ^ 2 - ((x - 1) ^ 2 + y ^ 2) ^ 2
+      - ((8 * φ + 4) * (x - 1) - 2 * (φ + 1) * ((x - 1) ^ 2 - y ^ 2)) =
+    (φ - 1) * (x ^ 2 + y ^ 2 + 2 * φ * x - (3 * φ + 1)) ^ 2 := by
+  sorry
+
 theorem h4_harmonic_sos_golden_ratio_reproof (φ x y : ℝ)
     (hφ_eq : φ ^ 2 = φ + 1) (hφ_gt : 1 < φ) :
     0 ≤ φ * (x ^ 2 + y ^ 2) ^ 2 - ((x - 1) ^ 2 + y ^ 2) ^ 2
@@ -44,6 +50,13 @@ theorem h6_poisson_deg8_lower_bound_and_bracket :
     lbNorm ^ 6 < lb6 ∧
     ub6 < ubNorm ^ 6 ∧
     (ubNorm - lbNorm) / lbNorm < 334 / 10000000 := by
+  sorry
+
+theorem table1_operator_norm_root_bounds :
+    ((12644582 : ℝ) / 10000000) ^ 6 < (408720971 : ℝ) / 100000000 ∧
+    ((407 : ℝ) / 100) < ((12635694 : ℝ) / 10000000) ^ 6 ∧
+    ((11278384 : ℝ) / 10000000) ^ 4 < (1 + Real.sqrt 5) / 2 ∧
+    (1 + Real.sqrt 5) / 2 < ((11278385 : ℝ) / 10000000) ^ 4 := by
   sorry
 
 theorem circleMeanPow_even_mono {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (Metric.ball 0 1))
@@ -95,6 +108,15 @@ theorem hardyNormPow_mobiusPoly_h6_ratio (a : ℚ) (ha : |(a : ℝ)| < 1) (c0 : 
       hardyNormPow 6 (mobiusPoly (a : ℝ) c) = (h6PoissonRatioQ a c : ℝ) := by
   sorry
 
+theorem h6_backwardShift_deg3_lower_bound :
+    MemHardyP 6 h6Deg3Witness ∧
+    0 < hardyNormPow 6 h6Deg3Witness ∧
+    ((408720971 : ℝ) / 100000000) * hardyNormPow 6 h6Deg3Witness <
+      hardyNormPow 6 (backwardShift h6Deg3Witness) ∧
+    ((12644582 : ℝ) / 10000000) * hardyNorm 6 h6Deg3Witness <
+      hardyNorm 6 (backwardShift h6Deg3Witness) := by
+  sorry
+
 theorem h6_backwardShift_deg8_lower_bound :
     MemHardyP 6 h6Deg8Witness ∧
     0 < hardyNormPow 6 h6Deg8Witness ∧
@@ -137,6 +159,12 @@ theorem inner_minus_constant_h6_ceiling {I : ℂ → ℂ} (hI : IsInnerFunction 
     (0 < hardyNormPow 6 (fun z => I z - c) →
       hardyNormPow 6 (backwardShift (fun z => I z - c)) <
         ((407 : ℝ) / 100) * hardyNormPow 6 (fun z => I z - c)) := by
+  sorry
+
+theorem inner_minus_constant_h6_norm_ceiling {I : ℂ → ℂ} (hI : IsInnerFunction I) (c : ℂ)
+    (hpos : 0 < hardyNormPow 6 (fun z => I z - c)) :
+    hardyNorm 6 (backwardShift (fun z => I z - c)) <
+      ((12635694 : ℝ) / 10000000) * hardyNorm 6 (fun z => I z - c) := by
   sorry
 
 theorem h6_backwardShift_certified_bracket_and_refutation :
