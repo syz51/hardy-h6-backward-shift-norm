@@ -569,7 +569,7 @@ def verify_inner_supremum_flint(r8_a: flint.arb) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Check 6: Pure-FLINT 65-digit Newton Euler–Lagrange benchmark (K = 24 -> 36)
+# Check 6: Pure-FLINT 65-digit Newton Euler–Lagrange benchmark (K = 32 -> 44)
 # ---------------------------------------------------------------------------
 
 def solve_euler_lagrange_flint(K: int, a_q: Fraction = Fraction(9, 10), dps: int = 65) -> tuple[flint.arb, flint.arb]:

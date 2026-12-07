@@ -28,7 +28,7 @@
 \newtheorem{definition}[theorem]{Definition}
 
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}{Remark}
 
 \newcommand{\D}{\mathbb{D}}
 \newcommand{\T}{\mathbb{T}}
@@ -36,13 +36,15 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\N}{\mathbb{N}}
-\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\RePart}{\mathop{\mathrm{Re}}\nolimits}
+\newcommand{\ImPart}{\mathop{\mathrm{Im}}\nolimits}
 
 \title[Backward-Shift Norm on $H^6(\mathbb{D})$]{Certified Tight Bounds on the Backward-Shift Operator Norm on $H^6(\mathbb{D})$}
 
 \author{Yizhe Sun}
 \email{syzroy@gmail.com}
-\date{December 5, 2026}
+\date{December 8, 2026}
+\thanks{Code, certificates, and Lean~4 proofs (release \code{v1.1.0}): \href{https://github.com/syz51/hardy-h6-backward-shift-norm}{\code{github.com/\allowbreak syz51/\allowbreak hardy-h6-\allowbreak backward-shift-norm}}; Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24857837}{\code{10.5281/\allowbreak zenodo.24857837}}; Palomar Registry: \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1}{\code{PALOMAR-\allowbreak 2026-12-06-000042}}.}
 
 \makeatletter
 \g@addto@macro\@setauthors{%
@@ -59,21 +61,15 @@
 
 \begin{abstract}
 Let $B f(z) = (f(z) - f(0))/z$ denote the backward shift operator on the classical Hardy space $H^p(\D)$.
-While $\|B\|_{H^p(\D)}$ is known exactly for $p \in \{1, 2, 4, \infty\}$---most recently $\|B\|_{H^4(\D)} = \sqrt[4]{\varphi}$ with $\varphi = (1+\sqrt{5})/2$ by Bampouras and Llinares (2026), whose extremizers are precisely constant multiples of inner-minus-constant functions $I(z) - 1/\sqrt{2\varphi}$ with $I(0) = \sqrt{\varphi/2}$---the case $p = 6$ has remained open.
-We establish the first tight certified two-sided bounds on $\|B\|_{H^6(\D)}$, pinning the norm to within $0.00334\%$ relative width:
+While $\|B\|_{H^p(\D)}$ is known exactly for $p \in \{1, 2, 4, \infty\}$---most recently $\|B\|_{H^4(\D)} = \sqrt[4]{\varphi}$ with $\varphi = (1+\sqrt{5})/2$ by Bampouras and Llinares (2026), attained precisely by constant multiples of inner-minus-constant functions $I(z) - 1/\sqrt{2\varphi}$ with $I(0) = \sqrt{\varphi/2}$---the case $p = 6$ remains open.
+We establish certified two-sided bounds pinning $\|B\|_{H^6(\D)}$ to within $0.00334\%$ relative width:
 \[
   1.264494546052 \;<\; \|B\|_{H^6(\D)} \;\le\; 1.264536656320.
 \]
-The upper bound $\|B\|_{H^6(\D)}^6 \le 4088731/1000000$ follows by integrating an explicit $10$-square rational degree-$6$ harmonic sum-of-squares identity over concentric circles using Cauchy's mean-value theorem.
-The matching lower bound $\|B\|_{H^6(\D)}^6 > 4.087914116330$ is attained by an explicit degree-$8$ rational polynomial in the disk automorphism $w_{9/10}(z) = (z + 9/10)/(1 + 9z/10)$, evaluated exactly via the Poisson quadratic form.
-Second, we prove that every inner function $I$ on $\D$ and every $c \in \C$ obey the strict global ceiling
-\[
-  \|B(I - c)\|_{H^6(\D)}^6 \;<\; \frac{407}{100}\,\|I - c\|_{H^6(\D)}^6 \qquad (I \not\equiv c),
-\]
-certified by algebraic phase alignment and a global degree-$6$ Putinar sum-of-squares decomposition ($25$ rational squares).
-Hence inner-minus-constant functions cannot attain $\|B\|_{H^6(\D)}$, marking a sharp structural transition between $p = 4$ and $p = 6$.
-Finally, we record a two-line single-square harmonic sum-of-squares proof of $\|B\|_{H^4(\D)}^4 = \varphi$ together with its matching attainment witness.
-Every numbered theorem, proposition, and lemma is formally verified end-to-end in Lean~4 directly from standard Mathlib definitions across five independent kernels in three languages.
+The upper bound integrates an explicit $10$-square rational degree-$6$ harmonic sum-of-squares identity over concentric circles, while the lower bound evaluates an explicit degree-$8$ rational M\"obius polynomial via the Poisson quadratic form.
+Second, via algebraic phase alignment and a $25$-square Putinar sum-of-squares certificate, every inner function $I$ and $c \in \C$ with $I \not\equiv c$ obey $\|B(I - c)\|_{H^6(\D)}^6 < \frac{407}{100}\|I - c\|_{H^6(\D)}^6$, refuting inner-minus-constant extremality at $p = 6$ and marking a qualitative structural transition between $p = 4$ and $p = 6$.
+Finally, we record a single-square harmonic sum-of-squares proof of $\|B\|_{H^4(\D)}^4 = \varphi$ with matching attainment witness.
+Every numbered result is formally verified end-to-end in Lean~4 directly from standard Mathlib definitions.
 \end{abstract}
 
 \maketitle
@@ -97,21 +93,24 @@ Nevertheless, determining the exact operator norm $\|B\|_{H^p(\D)}$ remains open
 
 Only four values of $p \ge 1$ are currently known in closed form:
 \begin{itemize}
-  \item $p = 2$: $\|B\|_{H^2(\D)} = 1$ trivially by Parseval's identity; in fact $L^2(\T)$ is the unique Banach function space on which $B$ is contractive~\cite{KarlovychShargorodsky2023} (see also~\cite{BrevigOrtegaCerdaSeip2021}).
-  \item $p = \infty$: $\|B\|_{H^\infty(\D)} = 2$ by Ferguson~\cite{Ferguson2017}, approached by inner functions $I$ with $|I(0)| \to 1^-$.
+  \item $p = 2$: $\|B\|_{H^2(\D)} = 1$ trivially by Parseval's identity. Indeed, Brevig, Ortega-Cerd\`a, and Seip~\cite[Lemma~2.3]{BrevigOrtegaCerdaSeip2021} showed that $\|B\|_{H^p(\D)} > 1$ for every $p \in [1, \infty] \setminus \{2\}$ (via small perturbations $f(z) = (2/p - 1)\varepsilon + z + \varepsilon z^2$), and Karlovych and Shargorodsky~\cite[Theorem~1.1]{KarlovychShargorodsky2023} proved that on an abstract Hardy space $H[X]$ built upon a Banach function space $X$ over $\T$, one has $\|B\|_{H[X]} = 1$ if and only if $X = L^2(\T)$ up to a constant scalar multiple of the norm.
+  \item $p = \infty$: $\|B\|_{H^\infty(\D)} = 2$ by Ferguson~\cite[Theorem~2.5]{Ferguson2017} (proved via a conformal map onto a disk-plus-triangle region, and also approached asymptotically by disk automorphisms $w_a(z) = (z + a)/(1 + a z)$ as $a \to 1^-$).
   \item $p = 1$: $\|B\|_{H^1(\D)} = 2/\sqrt{3}$ by Brevig and Seip~\cite{BrevigSeip2024}, attained precisely by constant multiples of $((\sqrt{3} + I)/(\sqrt{3} - I))^2$ for inner functions $I$ with $I(0) = 0$.
-  \item $p = 4$: $\|B\|_{H^4(\D)} = \sqrt[4]{\varphi}$ where $\varphi = (1 + \sqrt{5})/2$, recently established by Bampouras and Llinares~\cite{BampourasLlinares2026} (Theorem~1.1 and Corollary~3.2), who further proved that the $H^4(\D)$ extremizers are \emph{precisely} constant multiples of inner-minus-constant functions
+  \item $p = 4$: $\|B\|_{H^4(\D)} = \sqrt[4]{\varphi}$ where $\varphi = (1 + \sqrt{5})/2$, recently established by Bampouras and Llinares~\cite[Theorem~1.1 and Corollary~3.2]{BampourasLlinares2026}, who further proved that the $H^4(\D)$ extremizers are \emph{precisely} constant multiples of inner-minus-constant functions
   \begin{equation}\label{eq:h4-extremizer}
     f(z) \;=\; I(z) - \frac{1}{\sqrt{2\varphi}}, \qquad I \text{ inner with } I(0) = \sqrt{\frac{\varphi}{2}}.
   \end{equation}
 \end{itemize}
 (The quasinorm range $0 < p < 1$ is treated separately in~\cite{Torseth2026}.)
+For $p = 6$, Riesz--Thorin interpolation between $H^2$ and $H^\infty$ as noted by Ferguson~\cite[Section~1]{Ferguson2017} yields $\|B\|_{H^p(\D)} \le 2^{(p-2)/p}$ for $2 \le p \le \infty$, hence $\|B\|_{H^6(\D)} \le 2^{2/3} \approx 1.58740$ (sixth power $16$).
+Interpolating directly by Riesz--Thorin between Bampouras--Llinares's $\|B\|_{H^4(\D)} = \varphi^{1/4}$~\cite{BampourasLlinares2026} and Ferguson's $\|B\|_{H^\infty(\D)} = 2$~\cite{Ferguson2017} (with $1/6 = \frac{2}{3}\cdot\frac{1}{4} + \frac{1}{3}\cdot\frac{1}{\infty}$) tightens this elementary analytical baseline to $\|B\|_{H^6(\D)} \le \varphi^{1/6} 2^{1/3} \approx 1.36513$ (sixth power $4\varphi \approx 6.47214$).
+(A forthcoming preprint of I.~Jim\'enez and D.~Vukoti\'c on norm estimates for $B$ cited as reference~[8] in~\cite{BampourasLlinares2026} had not appeared publicly as of December~2026.)
 Across all known non-Hilbert cases $p \in \{1, 4, \infty\}$, extremal or near-extremal functions are built directly from a single inner function $I$, and at $p = 4$ the extremal family takes the remarkably simple affine form $I - c$.
 It is therefore natural to ask both for the value of $\|B\|_{H^6(\D)}$---the next even exponent---and whether inner-minus-constant functions $I - c$ remain extremal at $p = 6$.
 
 \subsection{Main Results}
 
-We resolve both questions via exact rational algebraic certificates combined with classical complex-analytic integration on concentric circles.
+We resolve the second question in the negative and tightly bracket $\|B\|_{H^6(\D)}$ to within $0.00334\%$ via exact rational algebraic certificates combined with classical complex-analytic integration on concentric circles.
 Throughout, for $a \in (-1, 1)$ we write $w_a(z) := (z + a)/(1 + a z)$ for the self-inverse disk automorphism with $w_a(0) = a$, and we define the explicit degree-$8$ rational M\"obius polynomial
 \begin{equation}\label{eq:f8-def}
   f_8(z) \;:=\; \sum_{k=0}^{8} c_k\, w_{9/10}(z)^k,
@@ -120,7 +119,7 @@ with exact rational coefficients
 \begin{equation}\label{eq:f8-coeffs}
   (c_0, \dots, c_8) \;=\; \Bigl(-\tfrac{1621}{5000},\, 1,\, -\tfrac{1003}{10000},\, \tfrac{493}{10000},\, \tfrac{7}{5000},\, \tfrac{41}{10000},\, \tfrac{1}{1000},\, \tfrac{3}{5000},\, \tfrac{3}{10000}\Bigr).
 \end{equation}
-(This rational witness is obtained by numerically maximizing $\|B f\|_{H^6(\D)}/\|f\|_{H^6(\D)}$ in the $a = 9/10$ M\"obius basis and rounding the resulting coefficients to short rationals; once fixed, its exact norm ratio is evaluated algebraically in Section~\ref{sec:mobius}.)
+(This rational witness is obtained by numerically maximizing $\|B f\|_{H^6(\D)}/\|f\|_{H^6(\D)}$ in the $a = 9/10$ M\"obius basis and rounding the resulting coefficients to short rationals; once fixed, its exact norm ratio---along with that of a simpler degree-$3$ witness $f_3(z) = -\tfrac{8}{25} + w_{9/10}(z) - \tfrac{1}{10} w_{9/10}(z)^2 + \tfrac{1}{20} w_{9/10}(z)^3$---is evaluated algebraically in Section~\ref{sec:mobius}.)
 
 \begin{theorem}[Certified $0.00334\%$ bracket for $\|B\|_{H^6(\D)}$]\label{thm:h6-bracket}
 Let $B$ be the backward shift operator on $H^6(\D)$.
@@ -145,7 +144,7 @@ Let $B$ be the backward shift operator on $H^6(\D)$.
 \end{enumerate}
 \end{theorem}
 
-Following Bampouras and Llinares~\cite[Section~4]{BampourasLlinares2026}, combining Theorem~\ref{thm:h6-bracket} with Shargorodsky's theorem~\cite[Theorem~5.1]{Shargorodsky2021} and the Hollenbeck--Verbitsky Riesz projection constant $\|P_+\|_{L^6(\T) \to H^6(\D)} = 1/\sin(\pi/6) = 2$~\cite{HollenbeckVerbitsky2000} immediately pins the essential norm $\|B\|_{e, H^6(\D)} = \|B\|_{H^6(\D)}$ inside the same $0.00334\%$ interval and yields $1.264494546052 < \|B^n\|_{H^6(\D)} \le 2$ for all iterates $n \ge 1$.
+Following Bampouras and Llinares~\cite[Section~4]{BampourasLlinares2026}, combining Theorem~\ref{thm:h6-bracket} with Shargorodsky's theorem~\cite[Theorem~5.1]{Shargorodsky2021} and the Hollenbeck--Verbitsky Riesz projection constant $\|P_+\|_{L^6(\T) \to H^6(\D)} = 1/\sin(\pi/6) = 2$~\cite[Theorem~1.3]{HollenbeckVerbitsky2000} immediately pins the essential norm $\|B\|_{e, H^6(\D)} = \|B\|_{H^6(\D)}$ inside the same $0.00334\%$ interval and yields $1.264494546052 < \|B^n\|_{H^6(\D)} \le 2$ for all iterates $n \ge 2$.
 
 Our second main theorem shows that the exact $H^4(\D)$ extremizer ansatz~\eqref{eq:h4-extremizer} strictly fails at $p = 6$.
 Here, an \emph{inner function} on $\D$ is a holomorphic function $I : \D \to \C$ satisfying $|I(z)| \le 1$ on $\D$ and $\|I\|_{H^2(\D)} = 1$ (equivalently, $|I^*(e^{i\theta})| = 1$ almost everywhere on $\T$).
@@ -170,7 +169,7 @@ so no function of the form $I - c$ can attain $\|B\|_{H^6(\D)}$.
 Taking sixth roots gives $\|B(I - c)\|_{H^6(\D)} < 1.2635694\,\|I - c\|_{H^6(\D)}$ (since $407/100 < 1.2635694^6$), already separating inner-minus-constant functions from $f_8$ by more than $0.0179$ in sixth powers ($> 0.0009$ in operator norm).
 As an independent numerical remark (Section~\ref{sec:numerics}), $60$-digit FLINT/Arb interval branch-and-bound encloses the exact inner-minus-constant supremum in $[4.0620742601832,\allowbreak\, 4.0620742601840]$ (attained near $|I(0)| \approx 0.9146567$, $|c| \approx 0.3930992$), revealing a true gap exceeding $0.025839$ below $f_8$.
 
-Our third result illustrates the harmonic sum-of-squares method on $H^4(\D)$: whereas~\cite{BampourasLlinares2026} establishes Theorem~1.1 via a subsequential extremal-sequence variational argument and a Riesz-projection Cauchy--Schwarz inequality, the same degree-$p$ harmonic-SOS framework collapses at $p = 4$ to a \emph{single} exact square.
+Our third result illustrates the harmonic sum-of-squares method on $H^4(\D)$: whereas~\cite[Lemma~2.1 and Theorem~2.2]{BampourasLlinares2026} establish the $H^4$ upper bound via a subsequential extremal-sequence variational argument and an $L^2(\T)$ Riesz-projection Cauchy--Schwarz inequality, the same degree-$p$ harmonic-SOS framework collapses at $p = 4$ to a \emph{single} exact square.
 
 \begin{theorem}[Single-square harmonic-SOS proof of $\|B\|_{H^4(\D)}^4 = \varphi$]\label{thm:h4-reproof}
 Let $\varphi = (1 + \sqrt{5})/2$.
@@ -187,7 +186,7 @@ Let $\varphi = (1 + \sqrt{5})/2$.
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-\caption{Summary of certified $H^6(\D)$ and $H^4(\D)$ backward-shift quantities. Every bound in the top five rows (both power and operator-norm columns) is machine-checked end-to-end in Lean~4; the final two rows are independent $60$- to $65$-digit FLINT/Arb numerical benchmarks reproduced by \code{scripts/verify\_flint.py} (Section~\ref{sec:numerics}).}\label{tab:summary}
+\caption{Summary of certified $H^6(\D)$ and $H^4(\D)$ backward-shift quantities alongside prior Riesz--Thorin baselines and high-precision numerical benchmarks. Every bound in the top five rows (both power and operator-norm columns) is machine-checked end-to-end in Lean~4; the middle two rows record the elementary Riesz--Thorin upper bounds from Section~\ref{sec:intro}; the final two rows are independent $60$- to $65$-digit FLINT/Arb benchmarks reproduced by \code{scripts/verify\_flint.py} (Section~\ref{sec:numerics}).}\label{tab:summary}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -195,19 +194,22 @@ Quantity & Sixth / fourth power & Operator norm \\
 \midrule
 $H^6$ certified upper bound (Thm.~\ref{thm:h6-bracket}(i)) & $\le 4088731/10^6$ & $\le 1.264536656320$ \\
 $H^6$ deg-$8$ M\"obius witness $f_8$ (Thm.~\ref{thm:h6-bracket}(ii)) & $> 4.087914116330$ & $> 1.264494546052$ \\
-$H^6$ deg-$3$ M\"obius witness $f_3$ (Prop.~\ref{prop:mobius-poisson}) & $> 4.08720971$ & $> 1.2644582$ \\
+$H^6$ deg-$3$ M\"obius witness $f_3$ (Prop.~\ref{prop:mobius-poisson}(iii)) & $> 4.08720971$ & $> 1.2644582$ \\
 $H^6$ inner-minus-constant ceiling (Thm.~\ref{thm:inner-refutation}) & $< 407/100 = 4.07$ & $< 1.2635694$ \\
 $H^4$ exact norm (Thm.~\ref{thm:h4-reproof}, cf.~\cite{BampourasLlinares2026}) & $= \varphi = (1+\sqrt{5})/2$ & $\in (1.1278384, 1.1278385)$ \\
 \midrule
+$H^2$--$H^\infty$ Riesz--Thorin baseline~\cite[Sec.~1]{Ferguson2017} & $\le 16$ & $\le 2^{2/3} \approx 1.58740$ \\
+$H^4$--$H^\infty$ Riesz--Thorin (via~\cite{BampourasLlinares2026,Ferguson2017}) & $\le 4\varphi \approx 6.47214$ & $\le \varphi^{1/6} 2^{1/3} \approx 1.36513$ \\
+\midrule
 $H^6$ inner supremum (FLINT-$60$) & $\in [4.0620742601832,\, 4.0620742601840]$ & $\approx 1.26315887$ \\
-$H^6$ Euler--Lagrange estimate (num.) & $\approx 4.08791549994566\dots$ & $\approx 1.264494617383\dots$ \\
+$H^6$ Euler--Lagrange estimate (FLINT-$65$) & $\approx 4.08791549994566\dots$ & $\approx 1.264494617383\dots$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Method Overview and Formal Verification}
 
-The unifying idea behind Theorems~\ref{thm:h6-bracket} and~\ref{thm:h4-reproof} is a finite-dimensional polynomial relaxation of the Hollenbeck--Verbitsky plurisubharmonic-function method~\cite{HollenbeckVerbitsky2000} tailored to even exponents $p = 2m$: to prove $\|f - 1\|_{H^{2m}(\D)}^{2m} \le \lambda \|f\|_{H^{2m}(\D)}^{2m}$ for holomorphic functions normalized by $f(0) = 1$, it suffices to find a real harmonic polynomial
+The unifying idea behind Theorems~\ref{thm:h6-bracket} and~\ref{thm:h4-reproof} is a finite-dimensional polynomial harmonic-minorant method for even exponents $p = 2m$, in the one-variable harmonic/subharmonic-minorant tradition of Pichorides~\cite{Pichorides1972} and Ess\'en~\cite{Essen1984} (distinct from the $\C^2$ plurisubharmonic minorants used for the Riesz projection in Hollenbeck--Verbitsky~\cite{HollenbeckVerbitsky2000}): to prove $\|f - 1\|_{H^{2m}(\D)}^{2m} \le \lambda \|f\|_{H^{2m}(\D)}^{2m}$ for holomorphic functions normalized by $f(0) = 1$, it suffices to find a real harmonic polynomial
 \[
   U_{2m}(x, y) \;=\; \RePart \sum_{k=1}^{2m} \alpha_k \bigl((x - 1) + i y\bigr)^k \qquad (\alpha_k \in \R)
 \]
@@ -216,14 +218,15 @@ vanishing at $(1, 0)$ such that
   \lambda (x^2 + y^2)^m - \bigl((x - 1)^2 + y^2\bigr)^m - U_{2m}(x, y) \;\ge\; 0 \qquad \forall (x, y) \in \R^2.
 \end{equation}
 Because $w \mapsto (f(w) - 1)^k$ is holomorphic on $\D$ and vanishes at $w = 0$, Cauchy's mean-value theorem gives $\frac{1}{2\pi}\int_0^{2\pi} U_{2m}(f(r e^{i\theta}))\,d\theta = 0$ on every circle $0 \le r < 1$.
-Integrating~\eqref{eq:sos-template} around $|z| = r$ and taking the supremum over $r \in [0, 1)$ yields $\|B f\|_{H^{2m}(\D)}^{2m} = \|f - f(0)\|_{H^{2m}(\D)}^{2m} \le \lambda \|f\|_{H^{2m}(\D)}^{2m}$ without needing Fatou radial boundary limits or plurisubharmonic envelopes.
+Integrating~\eqref{eq:sos-template} around $|z| = r$ and taking the supremum over $r \in [0, 1)$ yields $\|B f\|_{H^{2m}(\D)}^{2m} = \|f - f(0)\|_{H^{2m}(\D)}^{2m} \le \lambda \|f\|_{H^{2m}(\D)}^{2m}$ without needing Fatou radial boundary limits or non-polynomial subharmonic envelopes.
 Moreover, \eqref{eq:sos-template} asks that a bivariate real polynomial be globally nonnegative on $\R^2$, which can be certified directly by writing it as a weighted sum of squares of polynomials via a symmetric positive-definite Gram matrix (whose exact rational $LDL^\top$ factorization produces positive rational weights and rational polynomial squares).
 At $m = 2$, the optimal harmonic polynomial yields an exact single-square factorization at $\lambda = \varphi$.
 At $m = 3$, a $10$-square rational sum-of-squares certificate gives $\lambda = 4088731/1000000$, within $0.00334\%$ (in operator norm) of the explicit degree-$8$ M\"obius witness $f_8$.
 
 For Theorem~\ref{thm:inner-refutation}, we compute $\|I - c\|_{H^6(\D)}^6$ and $\|B(I - c)\|_{H^6(\D)}^6$ directly from the radial limit $M_2(I, r)^2 \to 1$ as $r \to 1^-$, reduce the complex parameter $(I(0), c) \in \overline{\D} \times \C$ to $(a, r) = (|I(0)|, |c|) \in [0, 1] \times [0, \infty)$ by a pure algebraic phase-alignment inequality, and certify $407 D(a, r) - 100 N(a) > 0$ globally on $[0, 1] \times [0, \infty)$ via a Putinar-type sum-of-squares decomposition adapted to the boundary zero at $(a, r) = (1, 1)$.
 
-Every theorem, proposition, and lemma in Sections~\ref{sec:core}--\ref{sec:inner} is formalized end-to-end in Lean~4 (\code{leanprover/\allowbreak lean4:v4.36.0}) directly from standard Mathlib definitions (\code{DifferentiableOn}, \code{Real.\allowbreak circleAverage}, \code{sSup}, \code{deriv}), with zero \code{sorry}, strictly standard axioms (\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.sound}), and independent verification across five Lean kernels in three languages (Section~\ref{sec:formal}).
+All algebraic SOS/Putinar certificates, Python/FLINT verification scripts, and Lean~4 formal proofs are permanently archived under Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24857837}{\code{10.5281/zenodo.24857837}}, maintained at the canonical GitHub repository \href{https://github.com/syz51/hardy-h6-backward-shift-norm}{\code{github.com/syz51/hardy-h6-backward-shift-norm}} (release \code{v1.1.0}), and registered in the Palomar Registry at \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1}{\code{PALOMAR-2026-12-06-000042}}.
+Every theorem, proposition, and lemma in Sections~\ref{sec:core}--\ref{sec:inner} is formalized end-to-end in Lean~4 (\code{leanprover/\allowbreak lean4:v4.36.0}) directly from standard Mathlib definitions (\code{DifferentiableOn}, \code{Real.\allowbreak circleAverage}, \code{sSup}, \code{deriv}), with zero \code{sorry}, strictly standard axioms (\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.sound}), and independent verification across five Lean kernels in three languages; see Section~\ref{sec:formal} and the Certificate Inventory in Table~\ref{tab:certs}.
 
 \section{Even-\texorpdfstring{$p$}{p} Hardy-Space Foundations and Backward-Shift Identity}\label{sec:core}
 
@@ -277,7 +280,7 @@ Conversely, $M_{2m}(g, r)^{2m} = r^{2m} M_{2m}(B f, r)^{2m} \le \|B f\|_{H^{2m}(
 \section{Harmonic Sum-of-Squares Upper Bounds on \texorpdfstring{$H^6(\D)$}{H6(D)} and \texorpdfstring{$H^4(\D)$}{H4(D)}}\label{sec:upper}
 
 To construct the auxiliary harmonic polynomial $U_6$ in~\eqref{eq:sos-template}, we solve the small semidefinite program minimizing $\lambda$ over $\alpha_1, \dots, \alpha_6 \in \R$ subject to the existence of a positive-semidefinite Gram matrix for the degree-$6$ polynomial in~\eqref{eq:sos-template}, perturb $\lambda$ slightly upward into the interior of the feasible cone, and round $\alpha_1, \dots, \alpha_6$ and the resulting Gram matrix to exact rationals.
-This numerical search is used only to discover the coefficients below; the proof of Proposition~\ref{prop:h6-sos} is purely algebraic.
+This numerical search is used only to discover the coefficients below; the proof below is purely algebraic.
 
 Define the degree-$6$ real harmonic polynomial $U_6 : \R^2 \to \R$ by
 \begin{equation}\label{eq:u6-def}
@@ -305,7 +308,7 @@ For all $(x, y) \in \R^2$,
 Because the left-hand side $Q(x, y)$ is invariant under $y \mapsto -y$, no monomial of even $y$-degree couples with a monomial of odd $y$-degree in a symmetric Gram matrix representation $Q(x, y) = v(x, y)^\top G\, v(x, y)$.
 Thus $G$ decomposes into a $6 \times 6$ $y$-even block on the monomials $(1, x, x^2, y^2, x^3, x y^2)$ and a $4 \times 4$ $y$-odd block on $(y, x y, x^2 y, y^3)$.
 An exact rational $LDL^\top$ factorization of each block expresses $Q(x, y)$ identically in $\Q[x, y]$ as a sum of $6 + 4 = 10$ squares with strictly positive rational weights (minimum diagonal weight $\approx 3.283 \times 10^{-7}$).
-The full explicit rational identity is recorded and machine-checked by polynomial ring normalization in \code{HardyH6Shift/HarmonicSOS.lean} (\code{h6\_harmonic\_sos\_\allowbreak pointwise\_nonneg}) and independently confirmed to zero symbolic residual in \code{scripts/verify\_flint.py}.
+The full explicit rational identity is recorded and machine-checked by polynomial ring normalization in \code{lean/HardyH6Shift/HarmonicSOS.lean} (\code{h6\_harmonic\_sos\_\allowbreak pointwise\_nonneg}, inventoried in Table~\ref{tab:certs}) and independently confirmed to zero symbolic residual in \code{scripts/verify\_flint.py}.
 \end{proof}
 
 \begin{proposition}[Single-square degree-$4$ harmonic SOS identity]\label{prop:h4-sos}
@@ -332,8 +335,8 @@ By Cauchy's mean-value theorem on the circle $|z| = r$,
 \[
   \frac{1}{2\pi}\int_0^{2\pi} \RePart\bigl((g(r e^{i\theta}) - 1)^k\bigr) \, d\theta \;=\; \RePart\bigl((g(0) - 1)^k\bigr) \;=\; 0.
 \]
-Hence the circle average of $U_6(\RePart g, \operatorname{Im} g)$ vanishes identically on every circle $|z| = r < 1$.
-Integrating Proposition~\ref{prop:h6-sos} at $(x, y) = (\RePart g(r e^{i\theta}), \operatorname{Im} g(r e^{i\theta}))$ yields
+Hence the circle average of $U_6(\RePart g, \ImPart g)$ vanishes identically on every circle $|z| = r < 1$.
+Integrating Proposition~\ref{prop:h6-sos} at $(x, y) = (\RePart g(r e^{i\theta}), \ImPart g(r e^{i\theta}))$ yields
 \[
   M_6(g - 1, r)^6 \;\le\; \frac{4088731}{1000000}\,M_6(g, r)^6 \;\le\; \frac{4088731}{1000000}\,\|g\|_{H^6(\D)}^6 \qquad \forall r \in [0, 1).
 \]
@@ -341,6 +344,14 @@ Taking the supremum over $r \in [0, 1)$, applying Proposition~\ref{prop:core}(ii
 Since $4088731/1000000 < (1264536656320/10^{12})^6$, taking sixth roots gives $\|B f\|_{H^6(\D)} \le 1.264536656320\,\|f\|_{H^6(\D)}$.
 The identical circle-average integration of Proposition~\ref{prop:h4-sos} proves Theorem~\ref{thm:h4-reproof}(i).
 \end{proof}
+
+\begin{remark}[Intrinsic degree-$6$ harmonic-minorant barrier and $H^4$ extremizer recovery]\label{rem:barrier}
+Two geometric features illuminate the remaining $0.00334\%$ gap at $p = 6$ versus the exact collapse at $p = 4$.
+First, no real harmonic polynomial $U$ of degree $d > 6$ can maintain $\lambda |w|^6 - |w - 1|^6 - U(w) \ge 0$ globally on $\R^2$, because along large circles $|w| = R \to \infty$ its leading harmonic term oscillates in sign with amplitude $\asymp R^d \gg R^6$.
+Moreover, even over \emph{all} degree-$6$ real harmonic polynomials $U$ without imposing a sum-of-squares relaxation, cutting-plane linear programming over $\R^2$ shows that global nonnegativity forces $\lambda \ge 4.088424 > 4.0879155$ (sixth root $\ge 1.2645208 > 1.2644946$).
+Thus the residual $0.00334\%$ width is predominantly an intrinsic barrier of degree-$6$ polynomial harmonic minorants rather than an artifact of SOS or rational rounding, reflecting Theorem~\ref{thm:inner-refutation}'s non-circular extremizer boundary.
+Second, at $p = 4$ the vanishing locus of Proposition~\ref{prop:h4-sos}'s single square is the circle $(x + \varphi)^2 + y^2 = 4\varphi + 2 = 2\varphi^3$; consequently equality for normalized $g = f/f(0) \in H^4(\D)$ forces $I := (g + \varphi)/\sqrt{2\varphi^3}$ to have unit boundary modulus almost everywhere on $\T$ with $I(0) = (1 + \varphi)/\sqrt{2\varphi^3} = \sqrt{\varphi/2}$, directly recovering the full $H^4(\D)$ extremizer characterization~\eqref{eq:h4-extremizer}.
+\end{remark}
 
 \section{Exact M\"obius--Poisson Evaluation, Lower Bound, and \texorpdfstring{$H^4$}{H4} Sharpness}\label{sec:mobius}
 
@@ -441,12 +452,15 @@ Then $I - c \in H^6(\D)$,
 Since $|I(z)| \le 1$ on $\D$, $I - c$ is bounded by $1 + |c|$ on $\D$, so $I - c \in H^6(\D)$.
 By Proposition~\ref{prop:core}(i) and $\|I\|_{H^2(\D)}^2 = 1$, the nondecreasing function $r \mapsto M_2(I, r)^2$ satisfies $\lim_{r \to 1^-} M_2(I, r)^2 = 1$, and $0 \le 1 - |I(z)|^2 \le 1$ on $\D$.
 Expanding $|w - c|^6 = (|w|^2 + |c|^2 - 2\RePart(\overline{c} w))^3$ in powers of $w$ and $\overline{w}$ (using $2\RePart(\overline{c} w) = \overline{c} w + c\overline{w}$) and replacing every product $w \overline{w} = |w|^2$ by $1$ yields the harmonic polynomial $w \mapsto D_{\C}(w, c)$ in~\eqref{eq:inner-den-cplx}.
-Because every replacement substitutes $1$ for $|w|^2$---a change divisible by $1 - |w|^2$---the polynomial $|w - c|^6 - D_{\C}(w, c)$ vanishes identically on $|w| = 1$ and factors as $(1 - |w|^2)\,R(w, \overline{w}, c)$ for a polynomial $R$ of total degree $4$ in $(w, \overline{w})$ (verified explicitly in \code{HardyH6Shift/Inner.lean}).
-Consequently, for every $w \in \C$ with $|w| \le 1$,
+Setting $s := |w|^2$, $\rho := |c|^2$, and $\xi := \RePart(\overline{c} w)$, direct expansion (verified in \code{lean/HardyH6Shift/Inner.lean}) gives the exact remainder identity
+\[
+  |w - c|^6 - D_{\C}(w, c) \;=\; (s - 1)\bigl(9\rho^2 + 3\rho s - 18\rho\xi + 9\rho + s^2 - 6 s\xi + s + 12\xi^2 - 6\xi + 1\bigr).
+\]
+For every $w \in \C$ with $|w| \le 1$, we have $|s - 1| = 1 - |w|^2$, $s \le 1$, and $|\xi| \le |c|$, so the triangle inequality immediately yields
 \[
   \bigl|\,|w - c|^6 - D_{\C}(w, c)\,\bigr| \;\le\; C(|c|)\,\bigl(1 - |w|^2\bigr)
 \]
-for an explicit constant $C(|c|)$ depending only on $|c|$.
+with explicit constant $C(|c|) := 9|c|^4 + 18|c|^3 + 24|c|^2 + 12|c| + 3$.
 Substituting $w = I(r e^{i\theta})$ and averaging over $|z| = r < 1$ yields
 \[
   \left|M_6(I - c, r)^6 - \frac{1}{2\pi}\int_0^{2\pi} D_{\C}\bigl(I(r e^{i\theta}), c\bigr) \, d\theta\right| \;\le\; C(|c|)\,\bigl(1 - M_2(I, r)^2\bigr).
@@ -476,7 +490,7 @@ Since $a \in [0, 1]$, $r \ge 0$, and $u \in [-1, 1]$, we have $1 - u \ge 0$, $1 
 \end{proof}
 
 Finally, we establish the strict global ceiling $N(a)/D(a, r) < 407/100$ via an exact rational Putinar sum-of-squares certificate.
-Because $D(1, 1) = N(1) = 0$, the nonnegative margin $(1 - a) + (r - 1)^6$ on the right-hand side of~\eqref{eq:putinar-ineq} ensures that equality can occur only at the degenerate point $(a, r) = (1, 1)$ while keeping the algebraic certificate strictly inside the positive-definite cone.
+Because $D(1, 1) = N(1) = 0$, the nonnegative margin $(1 - a) + (r - 1)^6$ in Proposition~\ref{prop:putinar-sos} below ensures that equality can occur only at the degenerate point $(a, r) = (1, 1)$ while keeping the algebraic certificate strictly inside the positive-definite cone.
 
 \begin{proposition}[Global facial-reduced degree-$6$ Putinar SOS ceiling]\label{prop:putinar-sos}
 For all $a \in [0, 1]$ and all $r \ge 0$,
@@ -504,7 +518,7 @@ Solving the resulting small semidefinite program and rationalizing its interior 
 \end{align*}
 with all $25$ rational weights $d_{k,j} > 0$ (minimum weight $d_{1,4} = 288274807/49170948 \approx 5.8627$).
 Since $u \ge 0$, $1 - u = a \ge 0$, and $1 + t = r \ge 0$, every term is nonnegative.
-The complete rational identity is verified in Lean~4 (\code{innerH6\_putinar\_sos\_ceiling}) and independently confirmed to zero symbolic residual in \code{scripts/verify\_flint.py}.
+The complete rational identity is verified in Lean~4 (\code{innerH6\_putinar\_sos\_ceiling} in \code{lean/HardyH6Shift/Inner.lean}, inventoried in Table~\ref{tab:certs}) and independently confirmed to zero symbolic residual in \code{scripts/verify\_flint.py}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:inner-refutation}]
@@ -524,9 +538,9 @@ Comparing $\frac{407}{100} < \frac{4087914116330}{10^{12}}$ with Theorem~\ref{th
 
 \section{High-Precision Numerical Benchmarks}\label{sec:numerics}
 
-While every theorem in Sections~\ref{sec:intro}--\ref{sec:inner} is proved purely symbolically and verified in Lean~4 without floating-point arithmetic, two independent high-precision FLINT/Arb computations in \code{scripts/\allowbreak verify\_flint.py} illuminate how sharp our certified bounds are:
+While every theorem in Sections~\ref{sec:intro}--\ref{sec:inner} is proved purely symbolically and verified in Lean~4 without floating-point arithmetic, two independent high-precision FLINT/Arb computations in \code{scripts/\allowbreak verify\_flint.py} illuminate how close our certified bounds are to the true norm:
 \begin{enumerate}
-  \item \emph{Exact inner-minus-constant supremum (FLINT-$60$ interval branch-and-bound).}
+  \item \emph{Enclosure of the exact inner-minus-constant supremum (FLINT-$60$ interval branch-and-bound).}
   Writing $4 D(a, r) - N(a)$ in homogeneous Bernstein coordinates on $a \in [0, 1]$ and $v = r - 2 \ge 0$ yields nonnegative coefficients (not all zero), certifying $N(a)/D(a, r) < 4$ for all $r \ge 2$; factoring out $u = 1 - a$ similarly certifies $N(a)/D(a, r) < 4$ on the corner $[15/16, 1) \times [7/8, 9/8]$ around $(1, 1)$; and interval branch-and-bound on the polynomial $M D(a, r) - N(a)$ (avoiding division near the $0/0$ singularity at $(1, 1)$, $827$ splits in $60$-digit FLINT/Arb ball arithmetic) rigorously encloses
   \[
     \sup_{\substack{0 \le a < 1,\; r \ge 0}} \frac{N(a)}{D(a, r)} \;\in\; [4.0620742601832,\; 4.0620742601840],
@@ -540,12 +554,32 @@ While every theorem in Sections~\ref{sec:intro}--\ref{sec:inner} is proved purel
 
 \section{Formal Verification Across Five Independent Lean~4 Kernels}\label{sec:formal}
 
-The companion Lean~4 repository (\href{https://github.com/syz51/hardy-h6-backward-shift-norm}{\code{github.com/syz51/hardy-h6-backward-shift-norm}}) formalizes Theorems~\ref{thm:h6-bracket}--\ref{thm:h4-reproof}, Propositions~\ref{prop:core}--\ref{prop:inner-norms} and~\ref{prop:putinar-sos}, and Lemma~\ref{lem:phase-align} end-to-end in Lean~4 (\code{leanprover/\allowbreak lean4:v4.36.0}) directly from standard Mathlib definitions, with zero \code{sorry} and strictly standard axioms (\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.sound}).
-A complete $1$-to-$1$ map from the printed theorem numbers to Lean declaration names is maintained in \code{lean/INDEX.md}, every subtle modeling choice (such as defining \code{IsInnerFunction} via radial $\|I\|_{H^2(\D)}^2 = 1$ rather than Fatou radial limits) is documented in \code{lean/\allowbreak DEPARTURES.md}, and \code{lean/\allowbreak Headline.lean} restates the three main theorems directly in raw Mathlib primitives (\code{DifferentiableOn}, \code{Real.\allowbreak circleAverage}, \code{sSup}, \code{deriv}) for rapid independent auditing.
+The companion Lean~4 repository (\href{https://github.com/syz51/hardy-h6-backward-shift-norm}{\code{github.com/\allowbreak syz51/\allowbreak hardy-h6-\allowbreak backward-shift-norm}}, release \code{v1.1.0}; Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24857837}{\code{10.5281/\allowbreak zenodo.24857837}}; Palomar Registry \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1}{\code{PALOMAR-\allowbreak 2026-12-06-\allowbreak 000042}}) formalizes Theorems~\ref{thm:h6-bracket}--\ref{thm:h4-reproof}, Propositions~\ref{prop:core}--\ref{prop:inner-norms} and~\ref{prop:putinar-sos}, and Lemma~\ref{lem:phase-align} end-to-end in Lean~4 (\code{leanprover/\allowbreak lean4:v4.36.0}) directly from standard Mathlib definitions, with zero \code{sorry} and strictly standard axioms (\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.sound}).
+A $1$-to-$1$ theorem map is maintained in \code{lean/INDEX.md}, every modeling choice (such as defining \code{IsInnerFunction} via radial $\|I\|_{H^2(\D)}^2 = 1$ rather than Fatou radial limits) is documented in \code{lean/\allowbreak DEPARTURES.md}, and \code{lean/\allowbreak Headline.lean} restates Theorems~\ref{thm:h6-bracket}--\ref{thm:h4-reproof} in raw Mathlib primitives (\code{DifferentiableOn}, \code{Real.\allowbreak circleAverage}, \code{sSup}, \code{deriv}) for rapid auditing.
+Table~\ref{tab:certs} inventories the two large rational sum-of-squares certificates omitted from the text.
 
-To eliminate reliance on any single proof-checker implementation, the continuous-integration workflow \code{.github/\allowbreak workflows/\allowbreak verify.yml} verifies all $23$ theorem declarations in \code{lean/\allowbreak Statement.lean} against \code{lean/\allowbreak Solution.lean} using \textbf{five independent Lean~4 kernels across three programming languages}, with zero custom Python or shell scripts in the Trusted Computing Base:
-\begin{enumerate}
-  \item \textbf{Kernel~1 (C++):} Official Lean~4 kernel replay inside \code{bwrap}-sandboxed \code{lake comparator} using \code{comparator.json}, together with \code{lake build --wfail}, \code{leanchecker}, and \code{leanchecker-\allowbreak paranoid}.
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Certificate inventory for the omitted rational sum-of-squares identities, each verified to exact zero polynomial residual in Lean~4 and via \texttt{uv run python scripts/verify\_flint.py}.}\label{tab:certs}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Lean path \& declaration & Blocks, squares \& coeff.\ size & Verifier \\
+\midrule
+Prop.~\ref{prop:h6-sos} & \texttt{lean/HardyH6Shift/HarmonicSOS.lean} & $2$ blocks ($6\times 6$, $4\times 4$), $10$ squares & \texttt{verify\_flint.py} \\
+($H^6$ SOS) & \texttt{h6\_harmonic\_sos\_pointwise\_nonneg} & ($\le 46$-digit num., $\le 52$-digit den.) & (Check~1) \\
+\addlinespace[2pt]
+Prop.~\ref{prop:putinar-sos} & \texttt{lean/HardyH6Shift/Inner.lean} & $4$ blocks ($7\times 7$, three $6\times 6$), $25$ squares & \texttt{verify\_flint.py} \\
+(Putinar) & \texttt{innerH6\_putinar\_sos\_ceiling} & ($\le 18$-digit num., $\le 16$-digit den.) & (Check~4) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To eliminate reliance on any single proof checker, the CI workflow \code{.github/\allowbreak workflows/\allowbreak verify.yml} checks all $23$ declarations in \code{lean/\allowbreak Statement.lean} against \code{lean/\allowbreak Solution.lean} across \textbf{five independent Lean~4 kernels in three programming languages}, with zero custom scripts in the Trusted Computing Base:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \textbf{Kernel~1 (C++):} Official Lean~4 kernel replay inside \code{bwrap}-sandboxed \code{lake comparator} (\code{lean/\allowbreak comparator.json}), together with \code{lake build --wfail}, \code{leanchecker}, and \code{leanchecker-\allowbreak paranoid}.
   \item \textbf{Kernel~2 (Rust):} \code{nanoda\_bin} (\code{ammkrn/nanoda\_lib}), executed inside the sandboxed \code{lake comparator} job.
   \item \textbf{Kernel~3 (Rust):} \code{con-ron} (\code{leanprover/con-ron}, Aeneas-verified Rust port of \code{con-leche}) run in \code{--verified} mode on the SHA-256-checked NDJSON export \code{Solution.ndjson}.
   \item \textbf{Kernel~4 (Lean):} \code{con-leche} (\code{leanprover/con-leche}, Lean FRO checker with machine-checked consistency proof) run in \code{--verified} mode on \code{Solution.ndjson}.
@@ -554,7 +588,7 @@ To eliminate reliance on any single proof-checker implementation, the continuous
 
 \section*{Acknowledgments and Transparency Disclosure}
 
-The author conceived the overarching research program, designed and engineered the automated research, formal-audit, and multi-kernel verification workflow, chose the research direction and publication scope, directed the AI agents, and takes responsibility for the release and its formal-verification pipeline. Large-language-model agents (Gemini~4 Neon via Antigravity) carried out the mathematical derivations, literature and primary-source checks, Lean~4 formalization, Python/FLINT verification scripts, LaTeX manuscript drafting, and isolated adversarial referee audits. The author did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every numbered result directly from standard Mathlib definitions across the five independent Lean~4 kernels listed in Section~\ref{sec:formal}, whose exact theorem statements can be audited directly in the companion Lean~4 specification files (\code{Defs.lean}, \code{Statement.lean}, and \code{Headline.lean}).
+The author conceived the overarching research program, designed and engineered the automated research, formal-audit, and multi-kernel verification workflow, chose the research direction and publication scope, directed the AI agents, and takes responsibility for the release and its formal-verification pipeline. Large-language-model agents (Gemini~4 Neon via Antigravity) carried out the mathematical derivations, literature and primary-source checks, Lean~4 formalization, Python/FLINT verification scripts, LaTeX manuscript drafting, and isolated adversarial referee audits. The author did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every numbered result directly from standard Mathlib definitions across the five independent Lean~4 kernels listed in Section~\ref{sec:formal}, whose exact theorem statements can be audited directly in the companion Lean~4 specification files (\code{lean/HardyH6Shift/Defs.lean}, \code{lean/Statement.lean}, and \code{lean/Headline.lean}).
 
 \bibliographystyle{amsplain}
 \bibliography{references}
