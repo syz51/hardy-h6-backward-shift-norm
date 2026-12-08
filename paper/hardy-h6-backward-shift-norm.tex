@@ -44,7 +44,7 @@
 \author{Yizhe Sun}
 \email{syzroy@gmail.com}
 \date{December 8, 2026}
-\thanks{Code, certificates, and Lean~4 proofs (release \code{v1.1.0}): \href{https://github.com/syz51/hardy-h6-backward-shift-norm}{\code{github.com/\allowbreak syz51/\allowbreak hardy-h6-\allowbreak backward-shift-norm}}; Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24857837}{\code{10.5281/\allowbreak zenodo.24857837}}; Palomar Registry: \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1}{\code{PALOMAR-\allowbreak 2026-12-06-000042}}.}
+\thanks{Code, certificates, and Lean~4 proofs (release \code{v1.1.1}): \href{https://github.com/syz51/hardy-h6-backward-shift-norm}{\code{github.com/\allowbreak syz51/\allowbreak hardy-h6-\allowbreak backward-shift-norm}}; Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.24857837}{\code{10.5281/\allowbreak zenodo.24857837}}; Palomar Registry: \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1}{\code{PALOMAR-\allowbreak 2026-12-06-000042}}.}
 
 \makeatletter
 \g@addto@macro\@setauthors{%
@@ -103,7 +103,6 @@ Only four values of $p \ge 1$ are currently known in closed form:
 \end{itemize}
 (The quasinorm range $0 < p < 1$ is treated separately in~\cite{Torseth2026}.)
 For $p = 6$, Riesz--Thorin interpolation between $H^2$ and $H^\infty$ as noted by Ferguson~\cite[Section~1]{Ferguson2017} yields $\|B\|_{H^p(\D)} \le 2^{(p-2)/p}$ for $2 \le p \le \infty$, hence $\|B\|_{H^6(\D)} \le 2^{2/3} \approx 1.58740$ (sixth power $16$).
-Interpolating directly by Riesz--Thorin between Bampouras--Llinares's $\|B\|_{H^4(\D)} = \varphi^{1/4}$~\cite{BampourasLlinares2026} and Ferguson's $\|B\|_{H^\infty(\D)} = 2$~\cite{Ferguson2017} (with $1/6 = \frac{2}{3}\cdot\frac{1}{4} + \frac{1}{3}\cdot\frac{1}{\infty}$) tightens this elementary analytical baseline to $\|B\|_{H^6(\D)} \le \varphi^{1/6} 2^{1/3} \approx 1.36513$ (sixth power $4\varphi \approx 6.47214$).
 (A forthcoming preprint of I.~Jim\'enez and D.~Vukoti\'c on norm estimates for $B$ cited as reference~[8] in~\cite{BampourasLlinares2026} had not appeared publicly as of December~2026.)
 Across all known non-Hilbert cases $p \in \{1, 4, \infty\}$, extremal or near-extremal functions are built directly from a single inner function $I$, and at $p = 4$ the extremal family takes the remarkably simple affine form $I - c$.
 It is therefore natural to ask both for the value of $\|B\|_{H^6(\D)}$---the next even exponent---and whether inner-minus-constant functions $I - c$ remain extremal at $p = 6$.
@@ -185,8 +184,8 @@ Let $\varphi = (1 + \sqrt{5})/2$.
 \begin{table}[ht]
 \centering
 \small
-\setlength{\tabcolsep}{3pt}
-\caption{Summary of certified $H^6(\D)$ and $H^4(\D)$ backward-shift quantities alongside prior Riesz--Thorin baselines and high-precision numerical benchmarks. Every bound in the top five rows (both power and operator-norm columns) is machine-checked end-to-end in Lean~4; the middle two rows record the elementary Riesz--Thorin upper bounds from Section~\ref{sec:intro}; the final two rows are independent $60$- to $65$-digit FLINT/Arb benchmarks reproduced by \code{scripts/verify\_flint.py} (Section~\ref{sec:numerics}).}\label{tab:summary}
+\setlength{\tabcolsep}{1.5pt}
+\caption{Summary of certified $H^6(\D)$ and $H^4(\D)$ backward-shift quantities alongside Ferguson's prior Riesz--Thorin baseline and high-precision numerical benchmarks. Every bound in the top five rows (both power and operator-norm columns) is machine-checked end-to-end in Lean~4; the middle row records Ferguson's elementary Riesz--Thorin upper bound from Section~\ref{sec:intro}; the final two rows are independent $60$- to $65$-digit FLINT/Arb benchmarks reproduced by \code{scripts/verify\_flint.py} (Section~\ref{sec:numerics}).}\label{tab:summary}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -199,7 +198,6 @@ $H^6$ inner-minus-constant ceiling (Thm.~\ref{thm:inner-refutation}) & $< 407/10
 $H^4$ exact norm (Thm.~\ref{thm:h4-reproof}, cf.~\cite{BampourasLlinares2026}) & $= \varphi = (1+\sqrt{5})/2$ & $\in (1.1278384, 1.1278385)$ \\
 \midrule
 $H^2$--$H^\infty$ Riesz--Thorin baseline~\cite[Sec.~1]{Ferguson2017} & $\le 16$ & $\le 2^{2/3} \approx 1.58740$ \\
-$H^4$--$H^\infty$ Riesz--Thorin (via~\cite{BampourasLlinares2026,Ferguson2017}) & $\le 4\varphi \approx 6.47214$ & $\le \varphi^{1/6} 2^{1/3} \approx 1.36513$ \\
 \midrule
 $H^6$ inner supremum (FLINT-$60$) & $\in [4.0620742601832,\, 4.0620742601840]$ & $\approx 1.26315887$ \\
 $H^6$ Euler--Lagrange estimate (FLINT-$65$) & $\approx 4.08791549994566\dots$ & $\approx 1.264494617383\dots$ \\
@@ -225,7 +223,7 @@ At $m = 3$, a $10$-square rational sum-of-squares certificate gives $\lambda = 4
 
 For Theorem~\ref{thm:inner-refutation}, we compute $\|I - c\|_{H^6(\D)}^6$ and $\|B(I - c)\|_{H^6(\D)}^6$ directly from the radial limit $M_2(I, r)^2 \to 1$ as $r \to 1^-$, reduce the complex parameter $(I(0), c) \in \overline{\D} \times \C$ to $(a, r) = (|I(0)|, |c|) \in [0, 1] \times [0, \infty)$ by a pure algebraic phase-alignment inequality, and certify $407 D(a, r) - 100 N(a) > 0$ globally on $[0, 1] \times [0, \infty)$ via a Putinar-type sum-of-squares decomposition adapted to the boundary zero at $(a, r) = (1, 1)$.
 
-All algebraic SOS/Putinar certificates, Python/FLINT verification scripts, and Lean~4 formal proofs are permanently archived under Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24857837}{\code{10.5281/zenodo.24857837}}, maintained at the canonical GitHub repository \href{https://github.com/syz51/hardy-h6-backward-shift-norm}{\code{github.com/syz51/hardy-h6-backward-shift-norm}} (release \code{v1.1.0}), and registered in the Palomar Registry at \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1}{\code{PALOMAR-2026-12-06-000042}}.
+All algebraic SOS/Putinar certificates, Python/FLINT verification scripts, and Lean~4 formal proofs are permanently archived under Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24857837}{\code{10.5281/zenodo.24857837}}, maintained at the canonical GitHub repository \href{https://github.com/syz51/hardy-h6-backward-shift-norm}{\code{github.com/syz51/hardy-h6-backward-shift-norm}} (release \code{v1.1.1}), and registered in the Palomar Registry at \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1}{\code{PALOMAR-2026-12-06-000042}}.
 Every theorem, proposition, and lemma in Sections~\ref{sec:core}--\ref{sec:inner} is formalized end-to-end in Lean~4 (\code{leanprover/\allowbreak lean4:v4.36.0}) directly from standard Mathlib definitions (\code{DifferentiableOn}, \code{Real.\allowbreak circleAverage}, \code{sSup}, \code{deriv}), with zero \code{sorry}, strictly standard axioms (\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.sound}), and independent verification across five Lean kernels in three languages; see Section~\ref{sec:formal} and the Certificate Inventory in Table~\ref{tab:certs}.
 
 \section{Even-\texorpdfstring{$p$}{p} Hardy-Space Foundations and Backward-Shift Identity}\label{sec:core}
@@ -554,7 +552,7 @@ While every theorem in Sections~\ref{sec:intro}--\ref{sec:inner} is proved purel
 
 \section{Formal Verification Across Five Independent Lean~4 Kernels}\label{sec:formal}
 
-The companion Lean~4 repository (\href{https://github.com/syz51/hardy-h6-backward-shift-norm}{\code{github.com/\allowbreak syz51/\allowbreak hardy-h6-\allowbreak backward-shift-norm}}, release \code{v1.1.0}; Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24857837}{\code{10.5281/\allowbreak zenodo.24857837}}; Palomar Registry \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1}{\code{PALOMAR-\allowbreak 2026-12-06-\allowbreak 000042}}) formalizes Theorems~\ref{thm:h6-bracket}--\ref{thm:h4-reproof}, Propositions~\ref{prop:core}--\ref{prop:inner-norms} and~\ref{prop:putinar-sos}, and Lemma~\ref{lem:phase-align} end-to-end in Lean~4 (\code{leanprover/\allowbreak lean4:v4.36.0}) directly from standard Mathlib definitions, with zero \code{sorry} and strictly standard axioms (\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.sound}).
+The companion Lean~4 repository (\href{https://github.com/syz51/hardy-h6-backward-shift-norm}{\code{github.com/\allowbreak syz51/\allowbreak hardy-h6-\allowbreak backward-shift-norm}}, release \code{v1.1.1}; Zenodo Concept DOI \href{https://doi.org/10.5281/zenodo.24857837}{\code{10.5281/\allowbreak zenodo.24857837}}; Palomar Registry \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1}{\code{PALOMAR-\allowbreak 2026-12-06-\allowbreak 000042}}) formalizes Theorems~\ref{thm:h6-bracket}--\ref{thm:h4-reproof}, Propositions~\ref{prop:core}--\ref{prop:inner-norms} and~\ref{prop:putinar-sos}, and Lemma~\ref{lem:phase-align} end-to-end in Lean~4 (\code{leanprover/\allowbreak lean4:v4.36.0}) directly from standard Mathlib definitions, with zero \code{sorry} and strictly standard axioms (\code{propext}, \code{Classical.\allowbreak choice}, \code{Quot.sound}).
 A $1$-to-$1$ theorem map is maintained in \code{lean/INDEX.md}, every modeling choice (such as defining \code{IsInnerFunction} via radial $\|I\|_{H^2(\D)}^2 = 1$ rather than Fatou radial limits) is documented in \code{lean/\allowbreak DEPARTURES.md}, and \code{lean/\allowbreak Headline.lean} restates Theorems~\ref{thm:h6-bracket}--\ref{thm:h4-reproof} in raw Mathlib primitives (\code{DifferentiableOn}, \code{Real.\allowbreak circleAverage}, \code{sSup}, \code{deriv}) for rapid auditing.
 Table~\ref{tab:certs} inventories the two large rational sum-of-squares certificates omitted from the text.
 

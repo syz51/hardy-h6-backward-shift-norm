@@ -5,7 +5,7 @@
 [![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--06--000042-2ea44f.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
 
-**[Read the Paper (PDF)](paper/hardy-h6-backward-shift-norm.pdf)** · [Zenodo Preprint (`v1.1.0`)](https://doi.org/10.5281/zenodo.24857837) · [Palomar Registry (`PALOMAR-2026-12-06-000042`)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1) · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
+**[Read the Paper (PDF)](paper/hardy-h6-backward-shift-norm.pdf)** · [Zenodo Preprint (`v1.1.1`)](https://doi.org/10.5281/zenodo.24857837) · [Palomar Registry (`PALOMAR-2026-12-06-000042`)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1) · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
 
 This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/Statement.lean`](lean/Statement.lean)), and 60-digit FLINT / SymPy verification suite.
 
