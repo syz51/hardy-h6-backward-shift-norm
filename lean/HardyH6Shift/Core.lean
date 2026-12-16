@@ -8,9 +8,11 @@ import Mathlib.Tactic
 import HardyH6Shift.Defs
 
 /-!
-# Hardy Space $H^p(\mathbb{D})$ Core, Radial Monotonicity & Backward-Shift Identity (`Core.lean`)
+# Classical Even-$p$ Hardy-Space Prerequisites (`Core.lean`, Table B)
 
-Proves the analytic Hardy-space foundations directly from Mathlib's Poisson integral formula
+Formalizes three classical Hardy-space prerequisites (Hardy 1915; Duren 1970, Ch. 1;
+listed in Table B of `INDEX.md` as known results formalized for completeness, excluded from
+novel comparator counts) directly from Mathlib's Poisson integral formula
 (`DiffContOnCl.circleAverage_poissonKernel_smul`), removable-singularity theory (`dslope`),
 and Fubini's theorem (`MeasureTheory.integral_integral_swap`):
 

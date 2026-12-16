@@ -8,12 +8,12 @@ benchmark accompanying:
 
   Yizhe Sun, "Certified Tight Bounds on the Backward-Shift Operator Norm on H^6(D)" (2026).
 
-Note: All numbered theorems in the manuscript (including all five certified rows of
-Table 1 in both power and operator-norm columns) are proved end-to-end in Lean 4
-(zero sorry, standard axioms only, verified across 5 independent kernels in
-3 languages). This script provides independent symbolic and 60-digit ball-arithmetic
-cross-checks plus the two numerical comparison rows of Table 1 (inner supremum and
-Euler–Lagrange estimate).
+Note: All numbered theorems, propositions, corollaries, and lemmas in the manuscript
+are proved end-to-end in Lean 4 (zero sorry, standard axioms only; all 8 original
+Table-A theorems checked across 5 independent kernels in 3 languages, and all modules
+replayed by leanchecker and lean4lean). This script provides independent symbolic and
+60-digit ball-arithmetic cross-checks plus the two numerical comparison rows of Table 1
+(inner supremum and Euler–Lagrange estimate).
 """
 
 from __future__ import annotations
@@ -75,8 +75,6 @@ H6_LO = [
     [Fraction(-115889463920, 374994881911), Fraction(17274707475871600, 103422402690776517), Fraction(1, 1), Fraction(0, 1)],
     [Fraction(-21097618697, 57691520294), Fraction(2601094495789088, 34474134230258839), Fraction(-21661377897681110437797, 71429935606869254685097), Fraction(1, 1)],
 ]
-
-H6_DEG3_WITNESS_Q = [Fraction(-8, 25), Fraction(1, 1), Fraction(-1, 10), Fraction(1, 20)]
 
 H6_DEG8_WITNESS_Q = [
     Fraction(-1621, 5000),
@@ -233,13 +231,10 @@ def exact_h6_poisson_ratio_q(a: Fraction, c: list[Fraction]) -> Fraction:
 
 def verify_mobius_witnesses_and_bracket(ub_norm: flint.arb) -> flint.arb:
     a = Fraction(9, 10)
-    r3 = exact_h6_poisson_ratio_q(a, H6_DEG3_WITNESS_Q)
     r8 = exact_h6_poisson_ratio_q(a, H6_DEG8_WITNESS_Q)
-    assert r3 > Fraction(408720971, 10**8)
     assert r8 > Fraction(4087914116330, 10**12)
 
     flint.ctx.dps = 65
-    r3_a = frac_to_arb(r3)
     r8_a = frac_to_arb(r8)
     lb_norm = r8_a ** (flint.arb(1) / flint.arb(6))
     lb_floor = flint.arb(1264494546052) / flint.arb(10**12)
@@ -271,18 +266,13 @@ def verify_mobius_witnesses_and_bracket(ub_norm: flint.arb) -> flint.arb:
 
     rel_width = (ub_norm - lb_norm) / lb_norm
     assert rel_width < flint.arb(334) / flint.arb(10**7)
-    print(f"[PASS 3] Exact Möbius–Poisson witnesses at a = 9/10:")
-    print(f"         deg-3 ratio = {r3_a.str(30)} (> 4.08720971)")
+    print(f"[PASS 3] Exact Möbius–Poisson degree-8 witness at a = 9/10:")
     print(f"         deg-8 ratio = {r8_a.str(35)} (> 4.087914116330)")
     print(f"         2000-node FLINT-65 circle quadrature diff = {quad_diff.str(10)}")
     print(f"         deg-8 norm  = {lb_norm.str(35)} (> 1.264494546052)")
     print(f"         rel bracket = {(rel_width * flint.arb(100)).str(12)}% (< 0.00334%)")
-    # Verify Table 1 sixth-root bounds for deg-3 witness, 407/100 ceiling, and inner supremum
-    r3_norm = r3_a ** (flint.arb(1) / flint.arb(6))
-    assert r3_norm > flint.arb("1.2644582")
     ceil_norm = (flint.arb(407) / flint.arb(100)) ** (flint.arb(1) / flint.arb(6))
     assert ceil_norm < flint.arb("1.2635694")
-    print(f"         deg-3 norm  = {r3_norm.str(15)} (> 1.2644582)")
     print(f"         (407/100)^(1/6) = {ceil_norm.str(15)} (< 1.2635694)")
     return r8_a
 

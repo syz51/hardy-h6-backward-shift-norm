@@ -9,9 +9,10 @@ import HardyH6Shift.HarmonicSOS
 Integrates the pointwise harmonic-SOS certificates over circles `|z| = r < 1` via Cauchy's
 mean-value theorem (`DiffContOnCl.circleAverage`) and takes the radial supremum to prove:
 
-1. `h6_backwardShift_normPow_le`: `‖B f‖_{H^6}^6 ≤ (4088731 / 1000000) * ‖f‖_{H^6}^6`.
-2. `h6_backwardShift_norm_le`: `‖B f‖_{H^6} ≤ (1264536656320 / 1000000000000) * ‖f‖_{H^6}`.
-3. `h4_backwardShift_normPow_le`: `‖B f‖_{H^4}^4 ≤ ((1 + √5) / 2) * ‖f‖_{H^4}^4`.
+1. `h6_backwardShift_normPow_le`: `‖B f‖_{H^6}^6 ≤ (4088731 / 1000000) * ‖f‖_{H^6}^6` (Theorem 1(i)).
+2. `h6_backwardShift_norm_le`: sixth-root corollary `‖B f‖_{H^6} ≤ 1.264536656320 * ‖f‖_{H^6}`.
+3. `h4_backwardShift_normPow_le`: single-square harmonic-SOS reproof of Bampouras–Llinares (2026,
+   Theorem 1.1) `‖B f‖_{H^4}^4 ≤ ((1 + √5) / 2) * ‖f‖_{H^4}^4` (Corollary 6; Table B).
 -/
 
 open Complex Metric Real Set MeasureTheory
@@ -213,8 +214,9 @@ theorem h6_backwardShift_norm_le {f : ℂ → ℂ} (hf : MemHardyP 6 f) :
     _ = ((1264536656320 : ℝ) / 1000000000000) * (hardyNormPow 6 f) ^ ((6 : ℝ)⁻¹) := by
         rw [hroot]
 
-/-- **Single-Square $H^4(\mathbb{D})$ Golden-Ratio Upper Bound:**
-For every `f ∈ H^4(𝔻)`, `‖B f‖_{H^4}^4 ≤ φ * ‖f‖_{H^4}^4` where `φ = (1 + √5) / 2`. -/
+/-- **Corollary 6 — Single-Square Harmonic-SOS Reproof of Bampouras–Llinares (2026, Theorem 1.1):**
+Integrates Proposition 5 (`h4_harmonic_sos_golden_ratio_eq`) over concentric circles to reprove
+that every `f ∈ H^4(𝔻)` satisfies `‖B f‖_{H^4}^4 ≤ φ * ‖f‖_{H^4}^4` where `φ = (1 + √5) / 2`. -/
 theorem h4_backwardShift_normPow_le {f : ℂ → ℂ} (hf : MemHardyP 4 f) :
     hardyNormPow 4 (backwardShift f) ≤ ((1 + Real.sqrt 5) / 2) * hardyNormPow 4 f := by
   set φ : ℝ := (1 + Real.sqrt 5) / 2

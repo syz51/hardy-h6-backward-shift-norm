@@ -10,16 +10,15 @@ import HardyH6Shift.Mobius
 Proves that no inner-minus-constant function `I - c` can attain the backward-shift norm on
 `H^6(𝔻)`, contrasting sharply with `H^4(𝔻)` (Bampouras–Llinares):
 
-1. `inner_hardyNormPow_sub_const_six` and `inner_hardyNormPow_backwardShift_six`:
+1. `inner_hardyNormPow_sub_const_six` and `inner_hardyNormPow_backwardShift_six` (Proposition 8):
    exact `H^6(𝔻)` norm formulas for `I - c` and `B(I - c)` for every inner function `I`
-   and every constant `c ∈ ℂ`.
-2. `innerH6DenReal_le_innerH6DenComplex`: pure algebraic phase-alignment lower bound.
-3. `innerH6_putinar_sos_ceiling`: global exact-rational facial-reduced degree-6 Putinar SOS
-   certificate (4 blocks, 25 strictly positive rational squares) on `[0, 1] × [0, ∞)`.
-4. `inner_minus_constant_h6_ceiling` and `h6_backwardShift_certified_bracket_and_refutation`:
+   and every constant `c ∈ ℂ`, extending Bampouras–Llinares (2026, Lemma 3.1) from `H^4` to `H^6`.
+2. `innerH6DenReal_le_innerH6DenComplex` (Lemma 9): pure algebraic phase-alignment lower bound.
+3. `innerH6_putinar_sos_ceiling` (Proposition 10): global exact-rational facial-reduced degree-6
+   Putinar SOS certificate (4 blocks, 25 strictly positive rational squares) on `[0, 1] × [0, ∞)`.
+4. `inner_minus_constant_h6_ceiling` (Theorem 2):
    `‖B(I - c)‖_{H^6}^6 ≤ (407/100) * ‖I - c‖_{H^6}^6` (strict whenever `I - c ≢ 0`),
-   strictly below the degree-8 Möbius witness `4.087914116330...`, together with the
-   unified `0.00334%` operator-norm bracket.
+   strictly below the degree-8 Möbius witness `4.087914116330...`.
 -/
 
 open Complex Metric Real Set MeasureTheory
@@ -230,7 +229,7 @@ lemma inner_circleMeanPow_two_tendsto_one {I : ℂ → ℂ} (hI : IsInnerFunctio
   rw [Real.dist_eq, abs_lt]
   constructor <;> linarith
 
-/-- **Exact $H^6$ Norm of `I - c` for Every Inner Function `I`:**
+/-- **Exact $H^6$ Norm of `I - c` for Every Inner Function `I` (Proposition 8, extending Bampouras–Llinares Lem. 3.1):**
 For every inner function `I` (`IsInnerFunction I`) and every `c : ℂ`, `I - c ∈ H⁶(𝔻)` and
 `‖I - c‖_{H⁶}⁶ = innerH6DenComplex (I 0) c`. -/
 theorem inner_hardyNormPow_sub_const_six {I : ℂ → ℂ} (hI : IsInnerFunction I) (c : ℂ) :
@@ -481,7 +480,7 @@ theorem inner_minus_constant_h6_ceiling {I : ℂ → ℂ} (hI : IsInnerFunction 
     have hpow_nn : 0 ≤ (‖c‖ - 1) ^ 6 := by positivity
     linarith
 
-/-- **Certified Operator-Norm Ceiling for Inner-Minus-Constant Functions (Table 1 Row 4):**
+/-- **Sixth-Root Corollary for Inner-Minus-Constant Functions:**
 For every inner function `I` on `𝔻` and every constant `c : ℂ` with `0 < ‖I - c‖_{H⁶}⁶`,
 `‖B(I - c)‖_{H⁶} < (12635694 / 10000000) * ‖I - c‖_{H⁶}`. -/
 theorem inner_minus_constant_h6_norm_ceiling {I : ℂ → ℂ} (hI : IsInnerFunction I) (c : ℂ)
@@ -489,8 +488,7 @@ theorem inner_minus_constant_h6_norm_ceiling {I : ℂ → ℂ} (hI : IsInnerFunc
     hardyNorm 6 (backwardShift (fun z => I z - c)) <
       ((12635694 : ℝ) / 10000000) * hardyNorm 6 (fun z => I z - c) := by
   have hpow := (inner_minus_constant_h6_ceiling hI c).2 hpos
-  have h407 : ((407 : ℝ) / 100) < ((12635694 : ℝ) / 10000000) ^ (6 : ℕ) :=
-    table1_operator_norm_root_bounds.2.1
+  have h407 : ((407 : ℝ) / 100) < ((12635694 : ℝ) / 10000000) ^ (6 : ℕ) := by norm_num
   have hstep : hardyNormPow 6 (backwardShift (fun z => I z - c)) <
       ((12635694 : ℝ) / 10000000) ^ (6 : ℕ) * hardyNormPow 6 (fun z => I z - c) :=
     lt_trans hpow (mul_lt_mul_of_pos_right h407 hpos)
@@ -513,36 +511,6 @@ theorem inner_minus_constant_h6_norm_ceiling {I : ℂ → ℂ} (hI : IsInnerFunc
     _ = ((12635694 : ℝ) / 10000000) * (hardyNormPow 6 (fun z => I z - c)) ^ ((6 : ℝ)⁻¹) := by
         rw [hroot]
 
-/-- **Unified Headline Theorem (Theorems 1 and 2 on Genuine Mathlib $H^6(\mathbb{D})$):**
-Combines the upper bound, explicit degree-8 Möbius lower bound, and inner-minus-constant refutation:
-1. Certified upper bound: `‖B f‖_{H⁶} ≤ (1264536656320 / 1000000000000) * ‖f‖_{H⁶}` for all `f ∈ H⁶(𝔻)`.
-2. Explicit degree-8 Möbius lower bound: `h6Deg8Witness ∈ H⁶(𝔻)` satisfies
-   `‖B f₈‖_{H⁶} > (1264494546052 / 1000000000000) * ‖f₈‖_{H⁶}` (`< 0.00334%` relative bracket).
-3. Strict refutation of inner-minus-constant extremality: for every inner function `I` and `c : ℂ`
-   with `‖I - c‖_{H⁶}⁶ > 0`,
-   `‖B(I - c)‖_{H⁶}⁶ / ‖I - c‖_{H⁶}⁶ < 407 / 100 < ‖B f₈‖_{H⁶}⁶ / ‖f₈‖_{H⁶}⁶`. -/
-theorem h6_backwardShift_certified_bracket_and_refutation :
-    (∀ {f : ℂ → ℂ}, MemHardyP 6 f →
-      hardyNorm 6 (backwardShift f) ≤ ((1264536656320 : ℝ) / 1000000000000) * hardyNorm 6 f) ∧
-    (MemHardyP 6 h6Deg8Witness ∧
-      0 < hardyNormPow 6 h6Deg8Witness ∧
-      ((1264494546052 : ℝ) / 1000000000000) * hardyNorm 6 h6Deg8Witness <
-        hardyNorm 6 (backwardShift h6Deg8Witness)) ∧
-    (∀ {I : ℂ → ℂ} (c : ℂ), IsInnerFunction I →
-      0 < hardyNormPow 6 (fun z => I z - c) →
-      hardyNormPow 6 (backwardShift (fun z => I z - c)) / hardyNormPow 6 (fun z => I z - c) <
-        ((407 : ℝ) / 100) ∧
-      ((407 : ℝ) / 100) <
-        hardyNormPow 6 (backwardShift h6Deg8Witness) / hardyNormPow 6 h6Deg8Witness) := by
-  have hlb := h6_backwardShift_deg8_lower_bound
-  refine ⟨fun hf => h6_backwardShift_norm_le hf, ⟨hlb.1, hlb.2.1, hlb.2.2.2⟩, ?_⟩
-  intro I c hI hpos
-  have hceil := (inner_minus_constant_h6_ceiling hI c).2 hpos
-  refine ⟨(div_lt_iff₀ hpos).mpr hceil, ?_⟩
-  rw [lt_div_iff₀ hlb.2.1]
-  have h407 : ((407 : ℝ) / 100) < (4087914116330 : ℝ) / 1000000000000 := by norm_num
-  exact lt_trans (mul_lt_mul_of_pos_right h407 hlb.2.1) hlb.2.2.1
-
 /-! ## Concrete Non-Vacuity `example` Witnesses -/
 
 /-- Non-vacuity witness 1: the identity function `I(z) = z` is an inner function on `𝔻`. -/
@@ -560,7 +528,7 @@ lemma id_isInnerFunction : IsInnerFunction (fun z : ℂ => z) := by
     rw [hz]; norm_num
   rw [Real.circleAverage_congr_sphere hcongr, Real.circleAverage_const]
 
-/-- Non-vacuity witness 2: applying the certified `H⁶` bracket and inner ceiling to `I(z) = z` at `c = 0`. -/
+/-- Non-vacuity witness 2: applying the certified `H⁶` inner ceiling and deg-8 lower bound to `I(z) = z` at `c = 0`. -/
 example :
     hardyNormPow 6 (backwardShift (fun z : ℂ => z - (0 : ℂ))) /
       hardyNormPow 6 (fun z : ℂ => z - (0 : ℂ)) < ((407 : ℝ) / 100) ∧
@@ -570,7 +538,11 @@ example :
     rw [(inner_hardyNormPow_sub_const_six id_isInnerFunction 0).2]
     unfold innerH6DenComplex
     norm_num
-  exact h6_backwardShift_certified_bracket_and_refutation.2.2 0 id_isInnerFunction hpos
+  have hlb := h6_backwardShift_deg8_lower_bound
+  refine ⟨(div_lt_iff₀ hpos).mpr ((inner_minus_constant_h6_ceiling id_isInnerFunction 0).2 hpos), ?_⟩
+  rw [lt_div_iff₀ hlb.2.1]
+  have h407 : ((407 : ℝ) / 100) < (4087914116330 : ℝ) / 1000000000000 := by norm_num
+  exact lt_trans (mul_lt_mul_of_pos_right h407 hlb.2.1) hlb.2.2.1
 
 /-- Non-vacuity witness 3: `H⁴` exact golden-ratio attainment witness. -/
 example :
