@@ -3,9 +3,10 @@
 [![Verification](https://github.com/syz51/hardy-h6-backward-shift-norm/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/hardy-h6-backward-shift-norm/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24857837.svg)](https://doi.org/10.5281/zenodo.24857837)
 [![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--06--000042-2ea44f.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.03108-0969da.svg)](https://hexagonmath.org/2612.03108)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-blue.svg)](LICENSE)
 
-**[Read the Paper (PDF)](paper/hardy-h6-backward-shift-norm.pdf)** · [Zenodo Preprint (`v1.2.0`)](https://doi.org/10.5281/zenodo.24857837) · [Palomar Registry (`PALOMAR-2026-12-06-000042`)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1) · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
+**[Read the Paper (PDF)](paper/hardy-h6-backward-shift-norm.pdf)** · **Hexagon:** [hexagon:2612.03108](https://hexagonmath.org/2612.03108) · [Zenodo Preprint (`v1.2.0`)](https://doi.org/10.5281/zenodo.24857837) · [Palomar Registry (`PALOMAR-2026-12-06-000042`)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000042&version=1) · [Yizhe Sun](https://orcid.org/0009-0005-6505-5461) (2026)
 
 This repository contains the LaTeX source, end-to-end Mathlib-closed Lean 4 formalization (`leanprover/lean4:v4.36.0`, 7 original modules under `lean/HardyH6Shift/`, verified across five independent Lean kernels in three languages — start with [`lean/Headline.lean`](lean/Headline.lean) or [`lean/Statement.lean`](lean/Statement.lean)), and 60-digit FLINT / SymPy verification suite.
 
